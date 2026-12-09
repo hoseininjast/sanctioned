@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Sanctioned?"
+  },
+  "extDescription": {
+    "message": "Shows whether the site you are on blocks or restricts users in Iran, and suggests alternatives. Fully offline, no tracking."
+  },
+  "actionTitle": {
+    "message": "Sanctioned? — access status for Iran"
+  },
+  "tagline": {
+    "message": "Is this site available in Iran?"
+  },
+  "statusWorks": {
+    "message": "Works"
+  },
+  "statusPartial": {
+    "message": "Partially restricted"
+  },
+  "statusBlocked": {
+    "message": "Blocked for Iran"
+  },
+  "statusVpn": {
+    "message": "Needs VPN"
+  },
+  "statusUnknown": {
+    "message": "Unknown"
+  },
+  "statusWorksDesc": {
+    "message": "Reported to work from Iran without workarounds."
+  },
+  "statusPartialDesc": {
+    "message": "Some features, sub-services or account types are restricted for users in Iran."
+  },
+  "statusBlockedDesc": {
+    "message": "The provider blocks or terminates users in Iran (sanctions / export controls)."
+  },
+  "statusVpnDesc": {
+    "message": "Filtered inside Iran; usually reachable only with a VPN."
+  },
+  "statusUnknownDesc": {
+    "message": "This site is not in the local database yet."
+  },
+  "confidenceVerified": {
+    "message": "Verified source"
+  },
+  "confidenceCommunity": {
+    "message": "Community-reported"
+  },
+  "confidenceCommunityHint": {
+    "message": "Not confirmed by a primary source. Treat it as a hint and help us verify it."
+  },
+  "lastChecked": {
+    "message": "Last reviewed"
+  },
+  "source": {
+    "message": "Source"
+  },
+  "noSource": {
+    "message": "No source yet — can you add one?"
+  },
+  "matchedVia": {
+    "message": "Matched via $1"
+  },
+  "alternatives": {
+    "message": "Alternatives"
+  },
+  "noAlternatives": {
+    "message": "No alternatives listed yet."
+  },
+  "reportWrong": {
+    "message": "Report wrong status"
+  },
+  "suggestSite": {
+    "message": "Add this site"
+  },
+  "notAWebsite": {
+    "message": "Open a website to see its status."
+  },
+  "notInDb": {
+    "message": "$1 is not in the database."
+  },
+  "openOptions": {
+    "message": "Settings"
+  },
+  "detectedTitle": {
+    "message": "This page looks like a block page"
+  },
+  "detectedBody": {
+    "message": "The page mentions a country or sanctions restriction. If this site blocks users in Iran, please report it."
+  },
+  "reportSite": {
+    "message": "Report this site"
+  },
+  "dismiss": {
+    "message": "Dismiss"
+  },
+  "bannerTitle": {
+    "message": "Sanctioned?"
+  },
+  "optionsTitle": {
+    "message": "Sanctioned? — Settings"
+  },
+  "optLanguage": {
+    "message": "Language"
+  },
+  "optLanguageAuto": {
+    "message": "Same as browser"
+  },
+  "optHeuristic": {
+    "message": "Detect block pages"
+  },
+  "optHeuristicDesc": {
+    "message": "Look for “not available in your country / sanctions” messages on pages you visit and offer to report the site. Runs locally; needs permission to read pages, which you grant when you turn it on. Off by default."
+  },
+  "optHeuristicDenied": {
+    "message": "Permission was not granted, so detection stays off."
+  },
+  "optBadgeText": {
+    "message": "Show text on the toolbar badge"
+  },
+  "optBadgeTextDesc": {
+    "message": "Adds a short symbol (✓, ~, ✕, VPN) next to the color."
+  },
+  "optPrivacyTitle": {
+    "message": "Privacy"
+  },
+  "optPrivacy": {
+    "message": "All lookups happen on your device against a bundled list. No browsing history, analytics or network requests leave the extension. Reports open a prefilled GitHub issue that you review and submit yourself."
+  },
+  "optData": {
+    "message": "Database: $1 services, updated $2."
+  },
+  "optDisclaimer": {
+    "message": "Statuses cannot be fully verified from outside Iran. Most entries are community-reported. Corrections are welcome on GitHub."
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "legend": {
+    "message": "Legend"
+  },
+  "contribute": {
+    "message": "Contribute on GitHub"
+  },
+  "disclaimerShort": {
+    "message": "Statuses may be outdated or wrong."
+  },
+  "confidence": {
+    "message": "Confidence"
+  }
+}

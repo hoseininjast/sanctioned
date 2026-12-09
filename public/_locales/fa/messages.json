@@ -1,0 +1,152 @@
+{
+  "extName": {
+    "message": "Sanctioned?"
+  },
+  "extDescription": {
+    "message": "نشان می‌دهد سایتی که در آن هستید کاربران ایران را مسدود یا محدود می‌کند یا نه، و جایگزین پیشنهاد می‌دهد. کاملاً آفلاین و بدون ردیابی."
+  },
+  "actionTitle": {
+    "message": "Sanctioned?‎ — وضعیت دسترسی از ایران"
+  },
+  "tagline": {
+    "message": "این سایت در ایران در دسترس است؟"
+  },
+  "statusWorks": {
+    "message": "کار می‌کند"
+  },
+  "statusPartial": {
+    "message": "محدودیت جزئی"
+  },
+  "statusBlocked": {
+    "message": "برای ایران مسدود"
+  },
+  "statusVpn": {
+    "message": "نیاز به VPN"
+  },
+  "statusUnknown": {
+    "message": "نامشخص"
+  },
+  "statusWorksDesc": {
+    "message": "گزارش شده که از ایران بدون راهکار جانبی کار می‌کند."
+  },
+  "statusPartialDesc": {
+    "message": "برخی امکانات، سرویس‌های جانبی یا انواع حساب برای کاربران ایران محدود است."
+  },
+  "statusBlockedDesc": {
+    "message": "ارائه‌دهنده کاربران ایران را مسدود می‌کند یا حسابشان را می‌بندد (تحریم / کنترل صادرات)."
+  },
+  "statusVpnDesc": {
+    "message": "داخل ایران فیلتر است و معمولاً فقط با VPN باز می‌شود."
+  },
+  "statusUnknownDesc": {
+    "message": "این سایت هنوز در پایگاه داده محلی نیست."
+  },
+  "confidenceVerified": {
+    "message": "منبع تأییدشده"
+  },
+  "confidenceCommunity": {
+    "message": "گزارش کاربران"
+  },
+  "confidenceCommunityHint": {
+    "message": "با منبع دست‌اول تأیید نشده است. آن را یک سرنخ بدانید و در تأییدش کمک کنید."
+  },
+  "lastChecked": {
+    "message": "آخرین بازبینی"
+  },
+  "source": {
+    "message": "منبع"
+  },
+  "noSource": {
+    "message": "هنوز منبعی ندارد — می‌توانید اضافه کنید؟"
+  },
+  "matchedVia": {
+    "message": "تطبیق از طریق $1"
+  },
+  "alternatives": {
+    "message": "جایگزین‌ها"
+  },
+  "noAlternatives": {
+    "message": "هنوز جایگزینی ثبت نشده است."
+  },
+  "reportWrong": {
+    "message": "گزارش وضعیت نادرست"
+  },
+  "suggestSite": {
+    "message": "افزودن این سایت"
+  },
+  "notAWebsite": {
+    "message": "برای دیدن وضعیت، یک وب‌سایت باز کنید."
+  },
+  "notInDb": {
+    "message": "‏$1 در پایگاه داده نیست."
+  },
+  "openOptions": {
+    "message": "تنظیمات"
+  },
+  "detectedTitle": {
+    "message": "این صفحه شبیه صفحهٔ مسدودسازی است"
+  },
+  "detectedBody": {
+    "message": "در این صفحه به محدودیت کشوری یا تحریم اشاره شده است. اگر این سایت کاربران ایران را مسدود می‌کند، لطفاً گزارش دهید."
+  },
+  "reportSite": {
+    "message": "گزارش این سایت"
+  },
+  "dismiss": {
+    "message": "بستن"
+  },
+  "bannerTitle": {
+    "message": "Sanctioned?‎"
+  },
+  "optionsTitle": {
+    "message": "Sanctioned?‎ — تنظیمات"
+  },
+  "optLanguage": {
+    "message": "زبان"
+  },
+  "optLanguageAuto": {
+    "message": "مطابق مرورگر"
+  },
+  "optHeuristic": {
+    "message": "تشخیص صفحه‌های مسدودسازی"
+  },
+  "optHeuristicDesc": {
+    "message": "در صفحه‌هایی که باز می‌کنید دنبال پیام‌هایی مثل «در کشور شما در دسترس نیست / تحریم» می‌گردد و پیشنهاد گزارش سایت را می‌دهد. فقط روی دستگاه شما اجرا می‌شود و به اجازهٔ خواندن صفحه‌ها نیاز دارد که هنگام روشن کردن می‌دهید. به‌طور پیش‌فرض خاموش است."
+  },
+  "optHeuristicDenied": {
+    "message": "اجازه داده نشد، بنابراین تشخیص خاموش می‌ماند."
+  },
+  "optBadgeText": {
+    "message": "نمایش نماد روی نشان نوار ابزار"
+  },
+  "optBadgeTextDesc": {
+    "message": "یک نماد کوتاه (✓، ~، ✕، VPN) کنار رنگ نشان می‌دهد."
+  },
+  "optPrivacyTitle": {
+    "message": "حریم خصوصی"
+  },
+  "optPrivacy": {
+    "message": "همهٔ جست‌وجوها روی دستگاه شما و با فهرست همراه افزونه انجام می‌شود. هیچ تاریخچهٔ مرور، آمار یا درخواست شبکه‌ای از افزونه خارج نمی‌شود. گزارش‌ها یک issue از پیش پرشده در GitHub باز می‌کنند که خودتان بررسی و ارسال می‌کنید."
+  },
+  "optData": {
+    "message": "پایگاه داده: $1 سرویس، به‌روزشده در $2."
+  },
+  "optDisclaimer": {
+    "message": "وضعیت‌ها را نمی‌توان از بیرون ایران کاملاً تأیید کرد. بیشتر موارد گزارش کاربران است. اصلاحات در GitHub با آغوش باز پذیرفته می‌شود."
+  },
+  "saved": {
+    "message": "ذخیره شد"
+  },
+  "legend": {
+    "message": "راهنما"
+  },
+  "contribute": {
+    "message": "مشارکت در GitHub"
+  },
+  "disclaimerShort": {
+    "message": "وضعیت‌ها ممکن است قدیمی یا نادرست باشند."
+  },
+  "confidence": {
+    "message": "میزان اطمینان"
+  }
+}
