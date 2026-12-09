@@ -1,0 +1,36 @@
+{
+  "name": "sanctioned-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser extension that tells you whether the site you are on blocks or restricts users in Iran, and suggests alternatives.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:chrome": "node scripts/build.mjs chrome",
+    "build:firefox": "node scripts/build.mjs firefox",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate:data": "node scripts/validate-data.mjs",
+    "icons": "node scripts/render-icons.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "package": "npm run build && node scripts/package.mjs",
+    "check": "npm run typecheck && npm run validate:data && npm test",
+    "docs:services": "node scripts/services-table.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.11",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "tldts": "^7.6.6"
+  }
+}
