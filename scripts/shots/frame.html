@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #e2e8f0;
+    background: radial-gradient(1200px 700px at 85% 10%, #0c4a6e 0%, transparent 60%), linear-gradient(135deg, #020617 0%, #0b1220 55%, #082f49 100%); }
+  body.fa { font-family: Vazirmatn, Tahoma, 'Segoe UI', sans-serif; }
+  .copy { position: absolute; top: 120px; width: 440px; left: 72px; }
+  body.fa .copy { left: auto; right: 72px; }
+  .logo { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
+  .logo img { width: 56px; height: 56px; }
+  .logo b { font-size: 28px; letter-spacing: .3px; color: #fff; }
+  h1 { font-size: 46px; line-height: 1.12; margin: 0 0 22px; color: #fff; letter-spacing: -.5px; }
+  body.fa h1 { letter-spacing: 0; line-height: 1.45; font-size: 42px; }
+  p { font-size: 19px; line-height: 1.6; color: #cbd5e1; margin: 0 0 22px; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; font-size: 17px; color: #e2e8f0; }
+  li::before { content: '●'; color: #38bdf8; margin-inline-end: 10px; font-size: 12px; vertical-align: middle; }
+  .win { position: absolute; top: 70px; width: 640px; height: 700px; right: 64px; border-radius: 14px; background: #f1f5f9; overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); direction: ltr; }
+  body.fa .win { right: auto; left: 64px; }
+  body.fa .bar { direction: rtl; }
+  body.fa .addr span { direction: ltr; }
+  body.fa .pop { right: auto; left: 10px; }
+  body.fa .badge { right: auto; left: -5px; }
+  .bar { height: 52px; background: #e2e8f0; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid #cbd5e1; }
+  .lights { display: flex; gap: 7px; } .lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .addr { flex: 1; height: 32px; border-radius: 16px; background: #fff; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 14px; color: #334155; }
+  .addr svg { flex: none; }
+  .tb { position: relative; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: #cbd5e1; }
+  .tb img { width: 20px; height: 20px; }
+  .badge { position: absolute; bottom: -3px; right: -5px; min-width: 18px; height: 15px; padding: 0 3px; border-radius: 4px; color: #fff; font: 700 10px/15px system-ui; text-align: center; }
+  .page { padding: 34px 30px; display: grid; gap: 14px; }
+  .sk { height: 14px; border-radius: 7px; background: #e2e8f0; }
+  .hero { height: 150px; border-radius: 12px; background: linear-gradient(135deg, #e2e8f0, #f8fafc); }
+  .pop { position: absolute; top: 46px; right: 10px; width: 360px; border-radius: 12px; overflow: hidden; background: #fff;
+    box-shadow: 0 18px 50px rgba(15,23,42,.35), 0 0 0 1px rgba(15,23,42,.08); }
+  .pop iframe { display: block; width: 360px; border: 0; }
+  .blockpage { padding: 90px 40px; text-align: center; color: #334155; font-size: 15px; }
+  .blockpage h2 { font-size: 26px; margin: 0 0 10px; color: #0f172a; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="logo"><img src="/icons/icon-128.png" alt="" /><b><bdi>Sanctioned?</bdi></b></div>
+    <h1 id="h"></h1>
+    <p id="p"></p>
+    <ul id="ul"></ul>
+  </div>
+  <div class="win">
+    <div class="bar">
+      <div class="lights"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i></div>
+      <div class="addr"><svg width="12" height="14" viewBox="0 0 12 14"><path fill="#64748b" d="M2 6V4a4 4 0 1 1 8 0v2h1v8H1V6h1zm2 0h4V4a2 2 0 1 0-4 0v2z"/></svg><span id="addr"></span></div>
+      <div class="tb"><img id="tbicon" alt="" /><span class="badge" id="badge"></span></div>
+    </div>
+    <div class="page" id="page">
+      <div class="hero"></div>
+      <div class="sk" style="width:70%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:60%"></div>
+      <div class="sk" style="width:80%"></div><div class="sk" style="width:50%"></div>
+    </div>
+    <div class="pop"><iframe id="f" scrolling="no"></iframe></div>
+  </div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const scene = JSON.parse(q.get('scene'));
+  if (scene.lang === 'fa') { document.body.classList.add('fa'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'fa'; }
+  document.getElementById('h').textContent = scene.h;
+  document.getElementById('p').textContent = scene.p;
+  document.getElementById('ul').replaceChildren(...scene.bullets.map((b) => Object.assign(document.createElement('li'), { textContent: b })));
+  const host = new URL(scene.url).hostname;
+  document.getElementById('addr').textContent = host + (scene.path || '');
+  document.getElementById('tbicon').src = `/icons/${scene.icon}-32.png`;
+  const badge = document.getElementById('badge');
+  if (scene.badge) { badge.textContent = scene.badge; badge.style.background = scene.color; } else badge.remove();
+  if (scene.blockpage) {
+    const page = document.getElementById('page');
+    page.className = 'blockpage';
+    page.replaceChildren(Object.assign(document.createElement('h2'), { textContent: scene.blockpage[0] }), Object.assign(document.createElement('div'), { textContent: scene.blockpage[1] }));
+  }
+  const f = document.getElementById('f');
+  const params = new URLSearchParams({ url: scene.url, lang: scene.lang, ...(scene.detected ? { detected: scene.detected } : {}), ...(scene.heuristic ? { heuristic: '1' } : {}) });
+  f.src = `/${scene.page || 'popup'}/index.html?${params}`;
+  f.addEventListener('load', () => {
+    const fit = () => { f.style.height = f.contentDocument.documentElement.scrollHeight + 'px'; };
+    fit(); setTimeout(fit, 300); setTimeout(fit, 1000);
+  });
+  if (scene.page === 'options') {
+    const pop = document.querySelector('.pop');
+    pop.style.cssText = 'top:52px;right:0;left:0;width:auto;border-radius:0;box-shadow:none;height:648px';
+    f.style.width = '640px';
+  }
+</script>
+</body>
+</html>
