@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/hoseinfordev/sanctioned/schema/services.schema.json",
+  "$id": "https://github.com/hoseininjast/sanctioned/schema/services.schema.json",
   "title": "Sanctioned? services database",
   "description": "Access status of web services for users located in Iran. See CONTRIBUTING.md.",
   "type": "object",

@@ -10,7 +10,7 @@ export function createManifest(target, version) {
     description: '__MSG_extDescription__',
     version,
     default_locale: 'en',
-    homepage_url: 'https://github.com/hoseinfordev/sanctioned',
+    homepage_url: 'https://github.com/hoseininjast/sanctioned',
     icons: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png', 48: 'icons/icon-48.png', 128: 'icons/icon-128.png' },
     action: {
       default_title: '__MSG_actionTitle__',
@@ -38,7 +38,7 @@ export function createManifest(target, version) {
       background: { scripts: ['background.js'] },
       browser_specific_settings: {
         gecko: {
-          id: 'sanctioned@hoseinfordev.github.io',
+          id: 'sanctioned@hoseininjast.github.io',
           strict_min_version: '128.0',
           data_collection_permissions: { required: ['none'] },
         },
