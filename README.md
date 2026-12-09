@@ -18,8 +18,8 @@
   <img src="https://img.shields.io/badge/Firefox-128%2B-FF7139?logo=firefoxbrowser&logoColor=white" alt="Firefox 128+">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
   <br>
-  <a href="docs/SERVICES.md"><img src="https://img.shields.io/badge/services-114-0ea5e9" alt="114 services"></a>
-  <a href="#data-honesty"><img src="https://img.shields.io/badge/verified-12-16a34a" alt="12 verified"></a>
+  <a href="docs/SERVICES.md"><img src="https://img.shields.io/badge/services-201-0ea5e9" alt="201 services"></a>
+  <a href="#data-honesty"><img src="https://img.shields.io/badge/verified-44-16a34a" alt="44 verified"></a>
   <img src="https://img.shields.io/badge/analytics-none-success" alt="No analytics">
   <img src="https://img.shields.io/badge/remote%20calls-none-success" alt="No remote calls">
   <img src="https://img.shields.io/badge/i18n-English%20%7C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-8b5cf6" alt="English | فارسی">
@@ -82,7 +82,7 @@ Developers in Iran lose hours to sites that fail quietly: a `403` at `docker pul
 
 Every entry in [`data/services.json`](data/services.json) has a `confidence` field:
 
-- **`verified`**: the `source` is a *primary* source that names Iran: the provider's own terms, help article, compliance page or official supported-countries list. Today **12 of 114** entries qualify (OpenAI, Anthropic, Gemini, GitHub, Azure, Heroku/Salesforce, Render, Stripe, Zoom, Trello, JetBrains, Unity).
+- **`verified`**: the `source` is a *primary* source that names Iran: the provider's own terms, help article, compliance page or official supported-countries list. Today **44 of 201** entries qualify, for example OpenAI, Anthropic, Gemini, GitHub, GitLab, Azure, Heroku, Stripe, Wise, Shopify, Zoom, Discord, JetBrains, Unity, DeepL, ElevenLabs, CircleCI, Fastly and Google Ads/AdSense/AdMob/Maps.
 - **`community-reported`**: everything else. The `source` points to the community list the report came from, or to a generic terms page that does *not* name Iran, or is `null`. The popup labels these clearly.
 
 `lastChecked` is the date a maintainer last **reviewed** the entry, not the date someone tested it from Iran.
@@ -93,6 +93,10 @@ The seed data (December 2026) was compiled from:
 - [alibo's crowd-sourced list of sites blocking Iranian IPs](https://gist.github.com/alibo/dfd7c258bcc44a0e8c9f7c5bfd3bd2c3) (last updated 2020, plus later comments).
 - [alimttth/iran-domains-sanction](https://github.com/alimttth/iran-domains-sanction) (a list of sanction-blocked domains).
 - The public site list of [Begzar](https://begzar.ir/), an Iranian anti-sanction DNS service.
+- [freedomofdevelopers/fod](https://github.com/freedomofdevelopers/fod) (domains routed by a free anti-sanction proxy for developers; last updated 2024).
+- [armanlife/iran-sanctioned-domains](https://github.com/armanlife/iran-sanctioned-domains) (domains unreachable because of sanctions; updated 2026) and [armanlife/iran-blocked-domains](https://github.com/armanlife/iran-blocked-domains) (domains filtered inside Iran; used for **Needs VPN**).
+- [MiravaOrg/Mirava](https://github.com/MiravaOrg/Mirava) and the mirror operators' own docs (Runflare, Hamravesh, MobinHost) for Iranian package and Docker mirrors suggested as alternatives.
+- Provider community forums where staff answered (for example Netlify).
 - [Wikipedia: Internet censorship in Iran](https://en.wikipedia.org/wiki/Internet_censorship_in_Iran) (for **Needs VPN** entries).
 
 [Shecan](https://shecan.ir/)'s site did not load from outside Iran during research, so none of its data is used. If you are in Iran and can help compare entries against Shecan or 403.online, please open a PR.

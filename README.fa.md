@@ -20,8 +20,8 @@
   <img src="https://img.shields.io/badge/Firefox-128%2B-FF7139?logo=firefoxbrowser&logoColor=white" alt="Firefox 128+">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
   <br>
-  <a href="docs/SERVICES.md"><img src="https://img.shields.io/badge/services-114-0ea5e9" alt="114 services"></a>
-  <a href="#صداقت-در-داده‌ها"><img src="https://img.shields.io/badge/verified-12-16a34a" alt="12 verified"></a>
+  <a href="docs/SERVICES.md"><img src="https://img.shields.io/badge/services-201-0ea5e9" alt="201 services"></a>
+  <a href="#صداقت-در-داده‌ها"><img src="https://img.shields.io/badge/verified-44-16a34a" alt="44 verified"></a>
   <img src="https://img.shields.io/badge/analytics-none-success" alt="No analytics">
   <img src="https://img.shields.io/badge/remote%20calls-none-success" alt="No remote calls">
   <img src="https://img.shields.io/badge/i18n-English%20%7C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-8b5cf6" alt="English | فارسی">
@@ -84,7 +84,7 @@
 
 هر مورد در [`data/services.json`](data/services.json) یک فیلد `confidence` دارد:
 
-- **`verified` (تأییدشده)**: `source` یک منبع *دست‌اول* است که نام ایران را آورده است: شرایط استفاده، صفحهٔ راهنما، صفحهٔ انطباق یا فهرست رسمی کشورهای پشتیبانی‌شدهٔ خودِ ارائه‌دهنده. در حال حاضر **۱۲ مورد از ۱۱۴** این شرط را دارند (OpenAI، Anthropic، Gemini، GitHub، Azure، Heroku/Salesforce، Render، Stripe، Zoom، Trello، JetBrains و Unity).
+- **`verified` (تأییدشده)**: `source` یک منبع *دست‌اول* است که نام ایران را آورده است: شرایط استفاده، صفحهٔ راهنما، صفحهٔ انطباق یا فهرست رسمی کشورهای پشتیبانی‌شدهٔ خودِ ارائه‌دهنده. در حال حاضر **۴۴ مورد از ۲۰۱** این شرط را دارند؛ از جمله OpenAI، Anthropic، Gemini، GitHub، GitLab، Azure، Heroku، Stripe، Wise، Shopify، Zoom، Discord، JetBrains، Unity، DeepL، ElevenLabs، CircleCI، Fastly و Google Ads/AdSense/AdMob/Maps.
 - **`community-reported` (گزارش کاربران)**: بقیهٔ موارد. `source` یا به فهرست گروهی‌ای که گزارش از آن آمده اشاره می‌کند، یا به صفحهٔ شرایطی که نام ایران را *نیاورده*، یا خالی (`null`) است. پنجرهٔ افزونه این موارد را به‌وضوح برچسب می‌زند.
 
 `lastChecked` تاریخی است که یک نگه‌دارنده آخرین بار آن مورد را **بازبینی** کرده است، نه تاریخ آزمایش از داخل ایران.
@@ -95,6 +95,10 @@
 - [فهرست گروهی alibo از سایت‌هایی که IP ایران را مسدود می‌کنند](https://gist.github.com/alibo/dfd7c258bcc44a0e8c9f7c5bfd3bd2c3) (آخرین به‌روزرسانی ۲۰۲۰، به‌علاوهٔ نظرهای بعدی).
 - [alimttth/iran-domains-sanction](https://github.com/alimttth/iran-domains-sanction) (فهرست دامنه‌های مسدودشده به‌دلیل تحریم).
 - فهرست عمومی سایت‌های [بگذر](https://begzar.ir/)، سرویس DNS ضدتحریم ایرانی.
+- [freedomofdevelopers/fod](https://github.com/freedomofdevelopers/fod) (دامنه‌هایی که یک پروکسی رایگان ضدتحریم برای توسعه‌دهنده‌ها عبور می‌دهد؛ آخرین به‌روزرسانی ۲۰۲۴).
+- [armanlife/iran-sanctioned-domains](https://github.com/armanlife/iran-sanctioned-domains) (دامنه‌های غیرقابل‌دسترس به‌دلیل تحریم؛ به‌روز در ۲۰۲۶) و [armanlife/iran-blocked-domains](https://github.com/armanlife/iran-blocked-domains) (دامنه‌های فیلترشده در داخل ایران؛ برای موارد **نیاز به VPN**).
+- [MiravaOrg/Mirava](https://github.com/MiravaOrg/Mirava) و مستندات خود ارائه‌دهنده‌ها (رانفلر، هم‌روش، مبین‌هاست) برای آینه‌های ایرانی بسته‌ها و Docker که به‌عنوان جایگزین پیشنهاد می‌شوند.
+- انجمن‌های پشتیبانی ارائه‌دهنده‌ها که کارمندانشان پاسخ داده‌اند (مثلاً Netlify).
 - [ویکی‌پدیا: سانسور اینترنت در ایران](https://en.wikipedia.org/wiki/Internet_censorship_in_Iran) (برای موارد **نیاز به VPN**).
 
 سایت [شکن](https://shecan.ir/) هنگام تحقیق از بیرون ایران باز نشد، به همین دلیل هیچ داده‌ای از آن استفاده نشده است. اگر در ایران هستید و می‌توانید موارد را با شکن یا 403.online مقایسه کنید، لطفاً PR بفرستید.
