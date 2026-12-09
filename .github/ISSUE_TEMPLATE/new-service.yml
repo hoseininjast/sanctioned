@@ -1,0 +1,39 @@
+name: Add a service
+description: Suggest a site that is not in the database yet.
+title: "[new] "
+labels: [data, new-service]
+body:
+  - type: input
+    id: domain
+    attributes:
+      label: Domain
+      placeholder: example.com
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Service name
+  - type: dropdown
+    id: observed_status
+    attributes:
+      label: Status
+      options: [works, partial, blocked, vpn, not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence / source
+      description: Link a primary source if possible (terms of service, help article, supported-countries page) or describe what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives that work from Iran
+      placeholder: "- Name — https://…"
+  - type: textarea
+    id: context
+    attributes:
+      label: Extra context (filled in by the extension)

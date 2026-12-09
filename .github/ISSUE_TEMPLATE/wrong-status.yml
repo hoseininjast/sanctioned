@@ -1,0 +1,53 @@
+name: Wrong status
+description: The extension shows the wrong status for a site.
+title: "[status] "
+labels: [data, wrong-status]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the data honest. Statuses can't be verified from outside Iran,
+        so first-hand reports and links to primary sources are what make this list useful.
+        **Do not post personal information** (account names, IPs, screenshots showing your identity).
+  - type: input
+    id: domain
+    attributes:
+      label: Domain
+      placeholder: example.com
+    validations:
+      required: true
+  - type: dropdown
+    id: current_status
+    attributes:
+      label: Status shown by the extension
+      options: [works, partial, blocked, vpn, unknown]
+  - type: dropdown
+    id: observed_status
+    attributes:
+      label: What you observed
+      options:
+        - works — reachable from Iran without workarounds
+        - partial — some features / account types restricted
+        - blocked — the provider blocks Iranian users
+        - vpn — filtered inside Iran
+        - not sure
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: What happened (error message, date, network) and any source link — ideally the provider's own terms, help page or supported-countries list.
+    validations:
+      required: true
+  - type: dropdown
+    id: firsthand
+    attributes:
+      label: Did you test this yourself from Iran?
+      options: ["Yes, first-hand", "No, from a source / someone else"]
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Extra context (filled in by the extension)
