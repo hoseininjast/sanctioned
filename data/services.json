@@ -13,7 +13,7 @@
       "status": "blocked",
       "confidence": "verified",
       "lastChecked": "2026-12-09",
-      "source": "https://developers.openai.com/api/docs/supported-countries",
+      "source": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries",
       "notes": "Iran is not on OpenAI's list of supported countries and territories.",
       "alternatives": [
         {
@@ -65,8 +65,8 @@
       "status": "blocked",
       "confidence": "verified",
       "lastChecked": "2026-12-09",
-      "source": "https://aistudio.google.com/docs/available-regions",
-      "notes": "Iran is not among the available regions for the Gemini API and Google AI Studio.",
+      "source": "https://support.google.com/gemini/answer/13575153?hl=en",
+      "notes": "Iran is not on Google's list of countries where the Gemini app and API are available.",
       "alternatives": [
         {
           "name": "DeepSeek",
@@ -170,7 +170,7 @@
       "confidence": "verified",
       "lastChecked": "2026-12-09",
       "source": "https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls",
-      "notes": "Available to developers in Iran since Jan 2021 under an OFAC license. GitHub's trade-controls page still lists Iran for some features such as Copilot.",
+      "notes": "GitHub has an OFAC license covering all public and private services for Iran, free and paid. Copilot is still listed as export-restricted for Iran.",
       "alternatives": []
     },
     {
@@ -206,9 +206,9 @@
       "name": "GitLab",
       "category": "code-hosting",
       "status": "blocked",
-      "confidence": "community-reported",
+      "confidence": "verified",
       "lastChecked": "2026-12-09",
-      "source": "https://gist.github.com/alibo/dfd7c258bcc44a0e8c9f7c5bfd3bd2c3",
+      "source": "https://handbook.gitlab.com/handbook/legal/trade-compliance/",
       "alternatives": [
         {
           "name": "Codeberg",
@@ -225,7 +225,8 @@
           "url": "https://github.com/",
           "note": "available since 2021"
         }
-      ]
+      ],
+      "notes": "GitLab's trade-compliance page bars export of GitLab software to U.S.-embargoed countries including Iran."
     },
     {
       "domain": "bitbucket.org",
@@ -300,7 +301,18 @@
       "lastChecked": "2026-12-09",
       "source": "https://github.com/alimttth/iran-domains-sanction",
       "notes": "registry.npmjs.org appears on a community sanction-block list; the website itself is usually reported reachable. Iranian mirrors are commonly used.",
-      "alternatives": []
+      "alternatives": [
+        {
+          "name": "Runflare npm mirror",
+          "url": "https://docs.runflare.com/mirror/npm-mirror/",
+          "note": "Iranian mirror"
+        },
+        {
+          "name": "Mirava",
+          "url": "https://github.com/MiravaOrg/Mirava",
+          "note": "curated list of Iranian package mirrors"
+        }
+      ]
     },
     {
       "domain": "pypi.org",
@@ -314,7 +326,18 @@
       "lastChecked": "2026-12-09",
       "source": "https://policies.python.org/pypi.org/Terms-of-Service/",
       "notes": "PyPI's terms say the PSF may allow some use from sanctioned countries. No reliable access report yet.",
-      "alternatives": []
+      "alternatives": [
+        {
+          "name": "Runflare PyPI mirror",
+          "url": "https://docs.runflare.com/mirror/pypi-mirror/",
+          "note": "Iranian mirror"
+        },
+        {
+          "name": "Mirava",
+          "url": "https://github.com/MiravaOrg/Mirava",
+          "note": "curated list of Iranian package mirrors"
+        }
+      ]
     },
     {
       "domain": "rubygems.org",
@@ -336,7 +359,13 @@
       "lastChecked": "2026-12-09",
       "source": null,
       "notes": "No source yet. Please report what you see.",
-      "alternatives": []
+      "alternatives": [
+        {
+          "name": "Mirava",
+          "url": "https://github.com/MiravaOrg/Mirava",
+          "note": "curated list of Iranian package mirrors"
+        }
+      ]
     },
     {
       "domain": "crates.io",
@@ -358,7 +387,13 @@
       "lastChecked": "2026-12-09",
       "source": "https://learn.microsoft.com/en-us/nuget/nuget-org/policies/export-control",
       "notes": "Microsoft says US export regulations may apply. No reliable access report yet.",
-      "alternatives": []
+      "alternatives": [
+        {
+          "name": "Mirava",
+          "url": "https://github.com/MiravaOrg/Mirava",
+          "note": "curated list of Iranian package mirrors"
+        }
+      ]
     },
     {
       "domain": "maven.org",
@@ -372,7 +407,23 @@
       "lastChecked": "2026-12-09",
       "source": "https://central.sonatype.org/terms.html",
       "notes": "Terms contain a generic export clause. No reliable access report yet.",
-      "alternatives": []
+      "alternatives": [
+        {
+          "name": "Myket Maven mirror",
+          "url": "https://maven.myket.ir/",
+          "note": "Iranian mirror (Central, Google, JitPack)"
+        },
+        {
+          "name": "EN Mirror",
+          "url": "https://en-mirror.ir/",
+          "note": "Iranian Maven mirror"
+        },
+        {
+          "name": "Mirava",
+          "url": "https://github.com/MiravaOrg/Mirava",
+          "note": "curated list of Iranian package mirrors"
+        }
+      ]
     },
     {
       "domain": "go.dev",
@@ -396,6 +447,11 @@
           "name": "GOPROXY: goproxy.cn",
           "url": "https://goproxy.cn/",
           "note": "public Go module proxy"
+        },
+        {
+          "name": "Mirava",
+          "url": "https://github.com/MiravaOrg/Mirava",
+          "note": "curated list of Iranian package mirrors"
         }
       ]
     },
@@ -418,6 +474,11 @@
           "name": "Flutter China mirror",
           "url": "https://flutter.cn/",
           "note": "community mirror of docs and packages"
+        },
+        {
+          "name": "Mirava",
+          "url": "https://github.com/MiravaOrg/Mirava",
+          "note": "curated list of Iranian package mirrors"
         }
       ]
     },
@@ -436,19 +497,19 @@
       "notes": "Android Studio, SDK repositories and Google Maven are listed as blocking Iranian IPs.",
       "alternatives": [
         {
-          "name": "Shecan",
-          "url": "https://shecan.ir/",
-          "note": "Iranian anti-sanction DNS"
+          "name": "Myket Maven mirror",
+          "url": "https://maven.myket.ir/",
+          "note": "Iranian mirror (Central, Google, JitPack)"
         },
         {
-          "name": "Begzar",
-          "url": "https://begzar.ir/",
-          "note": "Iranian anti-sanction DNS"
+          "name": "EN Mirror",
+          "url": "https://en-mirror.ir/",
+          "note": "Iranian Maven mirror"
         },
         {
-          "name": "403.online",
-          "url": "https://403.online/",
-          "note": "Iranian anti-sanction DNS"
+          "name": "Mirava",
+          "url": "https://github.com/MiravaOrg/Mirava",
+          "note": "curated list of Iranian package mirrors"
         }
       ]
     },
@@ -466,14 +527,29 @@
       "notes": "Docker Hub is listed as blocking Iranian IPs; Docker's terms bar embargoed countries.",
       "alternatives": [
         {
-          "name": "ArvanCloud",
-          "url": "https://www.arvancloud.ir/",
-          "note": "Iranian cloud; offers a Docker Hub mirror"
+          "name": "Runflare Docker mirror",
+          "url": "https://docs.runflare.com/mirror/mirror-docker/",
+          "note": "Iranian mirror"
+        },
+        {
+          "name": "Hamravesh Docker mirror",
+          "url": "https://hamravesh.com/blog/container-registry-mirroring-and-caching/",
+          "note": "Iranian mirror (hub/gcr/quay/mcr)"
+        },
+        {
+          "name": "MobinHost Docker mirror",
+          "url": "https://docker.mobinhost.com/",
+          "note": "Iranian mirror"
         },
         {
           "name": "Focker",
           "url": "https://focker.ir/",
           "note": "Iranian Docker Hub mirror"
+        },
+        {
+          "name": "Mirava",
+          "url": "https://github.com/MiravaOrg/Mirava",
+          "note": "curated list of Iranian package mirrors"
         }
       ]
     },
@@ -488,7 +564,18 @@
       "confidence": "community-reported",
       "lastChecked": "2026-12-09",
       "source": "https://github.com/alimttth/iran-domains-sanction",
-      "alternatives": []
+      "alternatives": [
+        {
+          "name": "Hamravesh Docker mirror",
+          "url": "https://hamravesh.com/blog/container-registry-mirroring-and-caching/",
+          "note": "Iranian mirror (hub/gcr/quay/mcr)"
+        },
+        {
+          "name": "Mirava",
+          "url": "https://github.com/MiravaOrg/Mirava",
+          "note": "curated list of Iranian package mirrors"
+        }
+      ]
     },
     {
       "domain": "registry.access.redhat.com",
@@ -759,8 +846,8 @@
       "status": "unknown",
       "confidence": "community-reported",
       "lastChecked": "2026-12-09",
-      "source": "https://vercel.com/legal/terms",
-      "notes": "Terms only require that users are not sanctions targets. Sites on *.vercel.app are separate.",
+      "source": "https://community.vercel.com/t/request-for-temporary-access-exception-for-users-in-iran/41504",
+      "notes": "A community thread reports Vercel being unreachable from Iran; the cause is unconfirmed. Sites on *.vercel.app are separate.",
       "alternatives": [
         {
           "name": "Liara",
@@ -786,8 +873,8 @@
       "status": "blocked",
       "confidence": "community-reported",
       "lastChecked": "2026-12-09",
-      "source": "https://github.com/alimttth/iran-domains-sanction",
-      "notes": "netlify.com appears on community block lists. Sites hosted on *.netlify.app are separate and not covered here.",
+      "source": "https://answers.netlify.com/t/not-supported-country-to-signup-netlify/112091",
+      "notes": "A Netlify staff reply (Feb 2024) says OFAC-sanctioned countries cannot sign up; an Iranian user saw 'country not supported'. Sites on *.netlify.app are separate.",
       "alternatives": [
         {
           "name": "Liara",
@@ -885,16 +972,17 @@
       "name": "Wix",
       "category": "hosting",
       "status": "blocked",
-      "confidence": "community-reported",
+      "confidence": "verified",
       "lastChecked": "2026-12-09",
-      "source": "https://gist.github.com/alibo/dfd7c258bcc44a0e8c9f7c5bfd3bd2c3",
+      "source": "https://support.wix.com/en/article/wix-account-country-limitations",
       "alternatives": [
         {
           "name": "ParsPack",
           "url": "https://www.parspack.com/",
           "note": "Iranian hosting & cloud"
         }
-      ]
+      ],
+      "notes": "Wix says users in OFAC-sanctioned places, including Iran, cannot register."
     },
     {
       "domain": "bluehost.com",
@@ -1132,11 +1220,11 @@
       ],
       "name": "Discord",
       "category": "communication",
-      "status": "vpn",
-      "confidence": "community-reported",
+      "status": "blocked",
+      "confidence": "verified",
       "lastChecked": "2026-12-09",
-      "source": "https://en.wikipedia.org/wiki/Internet_censorship_in_Iran",
-      "notes": "Reported as filtered inside Iran.",
+      "source": "https://discord.com/terms",
+      "notes": "Discord's terms bar use from embargoed regions including Iran. It is also reported as filtered inside Iran.",
       "alternatives": [
         {
           "name": "Matrix / Element",
@@ -1908,16 +1996,17 @@
       "name": "Splunk",
       "category": "monitoring",
       "status": "blocked",
-      "confidence": "community-reported",
+      "confidence": "verified",
       "lastChecked": "2026-12-09",
-      "source": "https://gist.github.com/alibo/dfd7c258bcc44a0e8c9f7c5bfd3bd2c3",
+      "source": "https://www.splunk.com/en_us/legal/splunk-general-terms.html",
       "alternatives": [
         {
           "name": "OpenSearch",
           "url": "https://opensearch.org/",
           "note": "open-source search & analytics"
         }
-      ]
+      ],
+      "notes": "Splunk's general terms bar use in embargoed countries and name Iran."
     },
     {
       "domain": "analytics.google.com",
@@ -1989,16 +2078,17 @@
       "name": "Google AdMob",
       "category": "mobile",
       "status": "blocked",
-      "confidence": "community-reported",
+      "confidence": "verified",
       "lastChecked": "2026-12-09",
-      "source": "https://gist.github.com/alibo/dfd7c258bcc44a0e8c9f7c5bfd3bd2c3",
+      "source": "https://support.google.com/admob/answer/6163675?hl=en",
       "alternatives": [
         {
           "name": "Tapsell",
           "url": "https://tapsell.ir/",
           "note": "Iranian mobile ad network"
         }
-      ]
+      ],
+      "notes": "Google says AdMob is not available to users in Iran."
     },
     {
       "domain": "maxmind.com",
@@ -2197,6 +2287,1342 @@
       "lastChecked": "2026-12-09",
       "source": null,
       "notes": "Iranian anti-sanction DNS service.",
+      "alternatives": []
+    },
+    {
+      "domain": "elevenlabs.io",
+      "name": "ElevenLabs",
+      "category": "ai",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://elevenlabs.io/docs/help-center/legal/do-you-restrict-access-to-the-service-and-platform-for-any-specific-countries.md",
+      "notes": "ElevenLabs restricts access from Iran and other sanctioned regions.",
+      "alternatives": []
+    },
+    {
+      "domain": "deepl.com",
+      "name": "DeepL",
+      "category": "ai",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://www.deepl.com/en/restricted-territories",
+      "notes": "DeepL's restricted-territories list names Iran.",
+      "alternatives": []
+    },
+    {
+      "domain": "base44.com",
+      "name": "Base44",
+      "category": "ai",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://docs.base44.com/Community-and-support/Privacy-and-security",
+      "notes": "Base44 lists Iran among OFAC-restricted countries.",
+      "alternatives": []
+    },
+    {
+      "domain": "adsense.google.com",
+      "name": "Google AdSense",
+      "category": "other",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://support.google.com/adsense/answer/6167308?hl=en",
+      "notes": "Google says AdSense isn't available to publishers in Iran.",
+      "alternatives": [
+        {
+          "name": "Yektanet",
+          "url": "https://www.yektanet.com/",
+          "note": "Iranian ad network"
+        }
+      ]
+    },
+    {
+      "domain": "ads.google.com",
+      "name": "Google Ads",
+      "category": "other",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://support.google.com/adwords/answer/6163740?hl=en",
+      "notes": "Google Ads is not available to advertisers in Iran.",
+      "alternatives": [
+        {
+          "name": "Yektanet",
+          "url": "https://www.yektanet.com/",
+          "note": "Iranian ad network"
+        }
+      ]
+    },
+    {
+      "domain": "workspace.google.com",
+      "name": "Google Workspace",
+      "category": "communication",
+      "status": "partial",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://support.google.com/a/answer/2891389?hl=en",
+      "notes": "Google restricts business and education services in Iran; some personal-use services may work.",
+      "alternatives": []
+    },
+    {
+      "domain": "mapsplatform.google.com",
+      "name": "Google Maps Platform",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://cloud.google.com/maps-platform/terms/maps-prohibited-territories",
+      "notes": "Google's Maps Platform prohibited territories include Iran.",
+      "alternatives": [
+        {
+          "name": "Neshan",
+          "url": "https://neshan.org/",
+          "note": "Iranian maps & API"
+        },
+        {
+          "name": "Map.ir",
+          "url": "https://map.ir/",
+          "note": "Iranian maps & API"
+        },
+        {
+          "name": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/",
+          "note": "open map data"
+        }
+      ]
+    },
+    {
+      "domain": "circleci.com",
+      "name": "CircleCI",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://intercom.help/circleci-d50472fc8dce/en/articles/15091029",
+      "notes": "CircleCI's sanctions policy lists Iran and shows an 'Access Restricted' message.",
+      "alternatives": [
+        {
+          "name": "GitHub Actions",
+          "url": "https://github.com/features/actions",
+          "note": "CI on GitHub"
+        }
+      ]
+    },
+    {
+      "domain": "postmarkapp.com",
+      "name": "Postmark",
+      "category": "communication",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://postmarkapp.com/terms-of-service",
+      "notes": "Postmark's terms name Iran as a prohibited jurisdiction.",
+      "alternatives": []
+    },
+    {
+      "domain": "mailchimp.com",
+      "name": "Mailchimp",
+      "category": "communication",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://mailchimp.com/legal/terms/",
+      "notes": "Mailchimp's terms require users not to be based in sanctioned places including Iran.",
+      "alternatives": [
+        {
+          "name": "Listmonk",
+          "url": "https://listmonk.app/",
+          "note": "open source, self-hosted"
+        }
+      ]
+    },
+    {
+      "domain": "rapidapi.com",
+      "name": "RapidAPI",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://rapidapi.com/terms/",
+      "notes": "RapidAPI's terms say the service can't be used or provided in Iran.",
+      "alternatives": []
+    },
+    {
+      "domain": "amplitude.com",
+      "name": "Amplitude",
+      "category": "monitoring",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://amplitude.com/terms",
+      "notes": "Amplitude's terms list Iran among sanctioned countries.",
+      "alternatives": [
+        {
+          "name": "Matomo",
+          "url": "https://matomo.org/",
+          "note": "open source, self-hosted"
+        },
+        {
+          "name": "Umami",
+          "url": "https://umami.is/",
+          "note": "open source, self-hosted"
+        }
+      ]
+    },
+    {
+      "domain": "fastly.com",
+      "name": "Fastly",
+      "category": "cloud",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://www.fastly.com/terms",
+      "notes": "Fastly's terms bar enabling use in embargoed countries and name Iran.",
+      "alternatives": [
+        {
+          "name": "ArvanCloud",
+          "url": "https://www.arvancloud.ir/",
+          "note": "Iranian cloud & CDN"
+        }
+      ]
+    },
+    {
+      "domain": "hostinger.com",
+      "name": "Hostinger",
+      "category": "hosting",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://www.hostinger.com/legal/universal-terms-of-service-agreement",
+      "notes": "Hostinger's terms bar residents of comprehensively sanctioned places including Iran.",
+      "alternatives": [
+        {
+          "name": "ParsPack",
+          "url": "https://www.parspack.com/",
+          "note": "Iranian hosting & cloud"
+        },
+        {
+          "name": "Liara",
+          "url": "https://liara.ir/",
+          "note": "Iranian PaaS"
+        }
+      ]
+    },
+    {
+      "domain": "servers.com",
+      "name": "Servers.com",
+      "category": "hosting",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://www.servers.com/docs/account/embargoed-countries/",
+      "notes": "Servers.com lists Iran as an embargoed country.",
+      "alternatives": [
+        {
+          "name": "ParsPack",
+          "url": "https://www.parspack.com/",
+          "note": "Iranian hosting & cloud"
+        },
+        {
+          "name": "ArvanCloud",
+          "url": "https://www.arvancloud.ir/",
+          "note": "Iranian cloud & CDN"
+        }
+      ]
+    },
+    {
+      "domain": "cpanel.net",
+      "name": "cPanel / WHM",
+      "category": "hosting",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://cpanel.net/us-embargo-details/",
+      "notes": "cPanel says its products may not be sold to Iran.",
+      "alternatives": [
+        {
+          "name": "DirectAdmin",
+          "url": "https://www.directadmin.com/",
+          "note": "status not checked"
+        }
+      ]
+    },
+    {
+      "domain": "hosting.com",
+      "name": "Hosting.com",
+      "category": "hosting",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://kb.hosting.com/docs/do-you-comply-with-us-treasury-embargo-restrictions.md",
+      "notes": "Hosting.com does not provide hosting to people in Iran.",
+      "alternatives": [
+        {
+          "name": "ParsPack",
+          "url": "https://www.parspack.com/",
+          "note": "Iranian hosting & cloud"
+        }
+      ]
+    },
+    {
+      "domain": "greengeeks.com",
+      "name": "GreenGeeks",
+      "category": "hosting",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://www.greengeeks.com/support/article/what-are-the-u-s-treasury-embargo-restrictions.md",
+      "notes": "GreenGeeks says it is prohibited from doing business with Iran.",
+      "alternatives": [
+        {
+          "name": "ParsPack",
+          "url": "https://www.parspack.com/",
+          "note": "Iranian hosting & cloud"
+        }
+      ]
+    },
+    {
+      "domain": "digicert.com",
+      "name": "DigiCert",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://knowledge.digicert.com/solution/embargoed-countries-and-regions",
+      "notes": "DigiCert lists Iran as an embargoed country.",
+      "alternatives": []
+    },
+    {
+      "domain": "wise.com",
+      "name": "Wise",
+      "category": "payment",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://wise.com/help/articles/2978049/which-countries-can-i-use-wise-in",
+      "notes": "Wise lists Iran under countries it doesn't support.",
+      "alternatives": [
+        {
+          "name": "ZarinPal",
+          "url": "https://www.zarinpal.com/",
+          "note": "Iranian payment gateway"
+        },
+        {
+          "name": "Zibal",
+          "url": "https://zibal.ir/",
+          "note": "Iranian payment gateway"
+        }
+      ]
+    },
+    {
+      "domain": "shopify.com",
+      "name": "Shopify",
+      "category": "payment",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://help.shopify.com/en/manual/compliance/legal/unsupported-countries-and-regions",
+      "notes": "Shopify lists Iran as unsupported; accounts can't be created there.",
+      "alternatives": []
+    },
+    {
+      "domain": "zoho.com",
+      "name": "Zoho",
+      "category": "communication",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://help.zoho.com/portal/en/kb/accounts/faqs-troubleshooting/faqs/account/articles/account-restrictions-for-sanctioned-countries-regions",
+      "notes": "Zoho disables sign-up in Iran and rejects +98 phone numbers.",
+      "alternatives": []
+    },
+    {
+      "domain": "framer.com",
+      "name": "Framer",
+      "category": "design",
+      "status": "partial",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://www.framer.com/help/articles/restricted-countries/",
+      "notes": "Framer lists Iran as restricted; accounts, site access and payments may fail.",
+      "alternatives": []
+    },
+    {
+      "domain": "zuora.com",
+      "name": "Zuora",
+      "category": "payment",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://docs.zuora.com/en/support-and-policies/policies/countries-blocked-from-zuora-urls",
+      "notes": "Zuora blocks access from Iran.",
+      "alternatives": []
+    },
+    {
+      "domain": "udacity.com",
+      "name": "Udacity",
+      "category": "learning",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://www.udacity.com/legal/terms-of-service",
+      "notes": "Udacity's terms require users not to be located in Iran.",
+      "alternatives": [
+        {
+          "name": "Maktabkhooneh",
+          "url": "https://maktabkhooneh.org/",
+          "note": "Iranian e-learning"
+        },
+        {
+          "name": "Faradars",
+          "url": "https://faradars.org/",
+          "note": "Iranian e-learning"
+        }
+      ]
+    },
+    {
+      "domain": "hackerrank.com",
+      "name": "HackerRank",
+      "category": "learning",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://www.hackerrank.com/terms-of-service",
+      "notes": "HackerRank's terms bar access from embargoed countries and name Iran.",
+      "alternatives": [
+        {
+          "name": "Quera",
+          "url": "https://quera.org/",
+          "note": "Iranian coding platform"
+        }
+      ]
+    },
+    {
+      "domain": "milanote.com",
+      "name": "Milanote",
+      "category": "design",
+      "status": "blocked",
+      "confidence": "verified",
+      "lastChecked": "2026-12-09",
+      "source": "https://help.milanote.com/en/articles/6005639-restricted-countries-regions",
+      "notes": "Milanote says users in Iran can't access the service.",
+      "alternatives": []
+    },
+    {
+      "domain": "vultr.com",
+      "name": "Vultr",
+      "category": "cloud",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "ArvanCloud",
+          "url": "https://www.arvancloud.ir/",
+          "note": "Iranian cloud & CDN"
+        },
+        {
+          "name": "ParsPack",
+          "url": "https://www.parspack.com/",
+          "note": "Iranian hosting & cloud"
+        }
+      ]
+    },
+    {
+      "domain": "mailgun.com",
+      "name": "Mailgun",
+      "category": "communication",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "algolia.com",
+      "aliases": [
+        "algolia.net"
+      ],
+      "name": "Algolia",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Meilisearch",
+          "url": "https://www.meilisearch.com/",
+          "note": "open source, self-hostable"
+        },
+        {
+          "name": "Typesense",
+          "url": "https://typesense.org/",
+          "note": "open source, self-hostable"
+        }
+      ]
+    },
+    {
+      "domain": "auth0.com",
+      "name": "Auth0",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Keycloak",
+          "url": "https://www.keycloak.org/",
+          "note": "open source, self-hosted"
+        },
+        {
+          "name": "Authentik",
+          "url": "https://goauthentik.io/",
+          "note": "open source, self-hosted"
+        }
+      ]
+    },
+    {
+      "domain": "codecov.io",
+      "name": "Codecov",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "codepen.io",
+      "name": "CodePen",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "codesandbox.io",
+      "name": "CodeSandbox",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "gitpod.io",
+      "name": "Gitpod",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "code-server",
+          "url": "https://github.com/coder/code-server",
+          "note": "self-hosted VS Code"
+        }
+      ]
+    },
+    {
+      "domain": "glitch.com",
+      "name": "Glitch",
+      "category": "hosting",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Liara",
+          "url": "https://liara.ir/",
+          "note": "Iranian PaaS"
+        },
+        {
+          "name": "Hamravesh",
+          "url": "https://hamravesh.com/",
+          "note": "Iranian PaaS"
+        }
+      ]
+    },
+    {
+      "domain": "expo.dev",
+      "name": "Expo",
+      "category": "mobile",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "quay.io",
+      "name": "Quay",
+      "category": "container-registry",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Hamravesh Docker mirror",
+          "url": "https://hamravesh.com/blog/container-registry-mirroring-and-caching/",
+          "note": "Iranian mirror (hub/gcr/quay/mcr)"
+        }
+      ]
+    },
+    {
+      "domain": "gradle.org",
+      "name": "Gradle",
+      "category": "package-registry",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "IranRepo Gradle mirror",
+          "url": "https://gradle.iranrepo.ir/",
+          "note": "Iranian mirror"
+        },
+        {
+          "name": "Mirava",
+          "url": "https://github.com/MiravaOrg/Mirava",
+          "note": "curated list of Iranian package mirrors"
+        }
+      ]
+    },
+    {
+      "domain": "jfrog.io",
+      "name": "JFrog",
+      "category": "package-registry",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "jitpack.io",
+      "name": "JitPack",
+      "category": "package-registry",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Myket Maven mirror",
+          "url": "https://maven.myket.ir/",
+          "note": "Iranian mirror (Central, Google, JitPack)"
+        }
+      ]
+    },
+    {
+      "domain": "vagrantup.com",
+      "name": "Vagrant",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "swift.org",
+      "name": "Swift",
+      "category": "docs",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "pytorch.org",
+      "name": "PyTorch",
+      "category": "docs",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "anaconda.org",
+      "aliases": [
+        "anaconda.com"
+      ],
+      "name": "Anaconda",
+      "category": "package-registry",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "conda-forge",
+          "url": "https://conda-forge.org/",
+          "note": "community channel; status not checked"
+        }
+      ]
+    },
+    {
+      "domain": "wandb.ai",
+      "name": "Weights & Biases",
+      "category": "ai",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "MLflow",
+          "url": "https://mlflow.org/",
+          "note": "open source, self-hosted"
+        }
+      ]
+    },
+    {
+      "domain": "paperspace.com",
+      "name": "Paperspace",
+      "category": "cloud",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "grafana.com",
+      "name": "Grafana Cloud",
+      "category": "monitoring",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Prometheus",
+          "url": "https://prometheus.io/",
+          "note": "open source"
+        }
+      ]
+    },
+    {
+      "domain": "newrelic.com",
+      "name": "New Relic",
+      "category": "monitoring",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "SigNoz",
+          "url": "https://signoz.io/",
+          "note": "open source, self-hostable"
+        }
+      ]
+    },
+    {
+      "domain": "bugsnag.com",
+      "name": "Bugsnag",
+      "category": "monitoring",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "GlitchTip",
+          "url": "https://glitchtip.com/",
+          "note": "self-hostable"
+        }
+      ]
+    },
+    {
+      "domain": "launchdarkly.com",
+      "name": "LaunchDarkly",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Unleash",
+          "url": "https://www.getunleash.io/",
+          "note": "open source, self-hostable"
+        }
+      ]
+    },
+    {
+      "domain": "segment.com",
+      "name": "Segment",
+      "category": "monitoring",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "optimizely.com",
+      "name": "Optimizely",
+      "category": "monitoring",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "hotjar.com",
+      "name": "Hotjar",
+      "category": "monitoring",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "intercom.com",
+      "aliases": [
+        "intercom.io"
+      ],
+      "name": "Intercom",
+      "category": "communication",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Chatwoot",
+          "url": "https://www.chatwoot.com/",
+          "note": "open source, self-hostable"
+        }
+      ]
+    },
+    {
+      "domain": "zendesk.com",
+      "name": "Zendesk",
+      "category": "communication",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "salesforce.com",
+      "name": "Salesforce",
+      "category": "other",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://www.salesforce.com/company/legal/compliance/",
+      "notes": "Salesforce's compliance page bars use of its products in Iran; also on community block lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "miro.com",
+      "name": "Miro",
+      "category": "design",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Excalidraw",
+          "url": "https://excalidraw.com/",
+          "note": "open source; status not checked"
+        }
+      ]
+    },
+    {
+      "domain": "grammarly.com",
+      "name": "Grammarly",
+      "category": "other",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "tabnine.com",
+      "name": "Tabnine",
+      "category": "ai",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "paddle.com",
+      "name": "Paddle",
+      "category": "payment",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "ZarinPal",
+          "url": "https://www.zarinpal.com/",
+          "note": "Iranian payment gateway"
+        },
+        {
+          "name": "Zibal",
+          "url": "https://zibal.ir/",
+          "note": "Iranian payment gateway"
+        }
+      ]
+    },
+    {
+      "domain": "edx.org",
+      "name": "edX",
+      "category": "learning",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Maktabkhooneh",
+          "url": "https://maktabkhooneh.org/",
+          "note": "Iranian e-learning"
+        },
+        {
+          "name": "Faradars",
+          "url": "https://faradars.org/",
+          "note": "Iranian e-learning"
+        }
+      ]
+    },
+    {
+      "domain": "datacamp.com",
+      "name": "DataCamp",
+      "category": "learning",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Maktabkhooneh",
+          "url": "https://maktabkhooneh.org/",
+          "note": "Iranian e-learning"
+        },
+        {
+          "name": "Faradars",
+          "url": "https://faradars.org/",
+          "note": "Iranian e-learning"
+        }
+      ]
+    },
+    {
+      "domain": "freecodecamp.org",
+      "name": "freeCodeCamp",
+      "category": "learning",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Maktabkhooneh",
+          "url": "https://maktabkhooneh.org/",
+          "note": "Iranian e-learning"
+        },
+        {
+          "name": "Faradars",
+          "url": "https://faradars.org/",
+          "note": "Iranian e-learning"
+        }
+      ]
+    },
+    {
+      "domain": "overleaf.com",
+      "name": "Overleaf",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "mathworks.com",
+      "name": "MathWorks (MATLAB)",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "GNU Octave",
+          "url": "https://octave.org/",
+          "note": "open source"
+        }
+      ]
+    },
+    {
+      "domain": "helm.sh",
+      "name": "Helm",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/freedomofdevelopers/fod",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "nvcr.io",
+      "name": "NVIDIA NGC registry",
+      "category": "container-registry",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/freedomofdevelopers/fod",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "insomnia.rest",
+      "name": "Insomnia",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/freedomofdevelopers/fod",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Hoppscotch",
+          "url": "https://hoppscotch.io/",
+          "note": "open source, self-hostable"
+        },
+        {
+          "name": "Bruno",
+          "url": "https://www.usebruno.com/",
+          "note": "offline, open source"
+        }
+      ]
+    },
+    {
+      "domain": "gitkraken.com",
+      "name": "GitKraken",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/freedomofdevelopers/fod",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": []
+    },
+    {
+      "domain": "anydesk.com",
+      "name": "AnyDesk",
+      "category": "devtools",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "RustDesk",
+          "url": "https://rustdesk.com/",
+          "note": "open-source remote desktop"
+        }
+      ]
+    },
+    {
+      "domain": "medium.com",
+      "name": "Medium",
+      "category": "docs",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Virgool",
+          "url": "https://virgool.io/",
+          "note": "Iranian blogging platform"
+        }
+      ]
+    },
+    {
+      "domain": "dev.to",
+      "name": "DEV Community",
+      "category": "docs",
+      "status": "blocked",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-sanctioned-domains",
+      "notes": "Listed as a sanction-blocked domain on community lists.",
+      "alternatives": [
+        {
+          "name": "Virgool",
+          "url": "https://virgool.io/",
+          "note": "Iranian blogging platform"
+        }
+      ]
+    },
+    {
+      "domain": "reddit.com",
+      "aliases": [
+        "redd.it"
+      ],
+      "name": "Reddit",
+      "category": "communication",
+      "status": "vpn",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-blocked-domains",
+      "notes": "Listed as filtered by Iran's domestic censorship.",
+      "alternatives": []
+    },
+    {
+      "domain": "pastebin.com",
+      "name": "Pastebin",
+      "category": "devtools",
+      "status": "vpn",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-blocked-domains",
+      "notes": "Listed as filtered by Iran's domestic censorship.",
+      "alternatives": [
+        {
+          "name": "PrivateBin",
+          "url": "https://privatebin.info/",
+          "note": "open source, self-hosted"
+        }
+      ]
+    },
+    {
+      "domain": "ngrok.com",
+      "aliases": [
+        "*.ngrok.io"
+      ],
+      "name": "ngrok",
+      "category": "devtools",
+      "status": "vpn",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-blocked-domains",
+      "notes": "Listed as filtered by Iran's domestic censorship.",
+      "alternatives": [
+        {
+          "name": "frp",
+          "url": "https://github.com/fatedier/frp",
+          "note": "open-source reverse proxy"
+        }
+      ]
+    },
+    {
+      "domain": "wordpress.com",
+      "name": "WordPress.com",
+      "category": "hosting",
+      "status": "vpn",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-blocked-domains",
+      "notes": "Listed as filtered by Iran's domestic censorship.",
+      "alternatives": [
+        {
+          "name": "WordPress (self-hosted)",
+          "url": "https://wordpress.org/",
+          "note": "host it yourself"
+        }
+      ]
+    },
+    {
+      "domain": "blogger.com",
+      "aliases": [
+        "*.blogspot.com"
+      ],
+      "name": "Blogger",
+      "category": "hosting",
+      "status": "vpn",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-blocked-domains",
+      "notes": "Listed as filtered by Iran's domestic censorship.",
+      "alternatives": [
+        {
+          "name": "Virgool",
+          "url": "https://virgool.io/",
+          "note": "Iranian blogging platform"
+        }
+      ]
+    },
+    {
+      "domain": "dns.google",
+      "name": "Google Public DNS (DoH)",
+      "category": "devtools",
+      "status": "vpn",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-blocked-domains",
+      "notes": "Listed as filtered by Iran's domestic censorship.",
+      "alternatives": [
+        {
+          "name": "Shecan",
+          "url": "https://shecan.ir/",
+          "note": "Iranian DNS"
+        }
+      ]
+    },
+    {
+      "domain": "cloudflare-dns.com",
+      "name": "Cloudflare DNS over HTTPS",
+      "category": "devtools",
+      "status": "vpn",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-blocked-domains",
+      "notes": "Listed as filtered by Iran's domestic censorship.",
+      "alternatives": [
+        {
+          "name": "Shecan",
+          "url": "https://shecan.ir/",
+          "note": "Iranian DNS"
+        }
+      ]
+    },
+    {
+      "domain": "torproject.org",
+      "name": "Tor Project",
+      "category": "other",
+      "status": "vpn",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-blocked-domains",
+      "notes": "Listed as filtered by Iran's domestic censorship.",
+      "alternatives": []
+    },
+    {
+      "domain": "signal.org",
+      "name": "Signal",
+      "category": "communication",
+      "status": "vpn",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/armanlife/iran-blocked-domains",
+      "notes": "Listed as filtered by Iran's domestic censorship.",
+      "alternatives": []
+    },
+    {
+      "domain": "runflare.com",
+      "name": "Runflare",
+      "category": "hosting",
+      "status": "works",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://docs.runflare.com/mirror/mirror-docker/",
+      "notes": "Iranian PaaS that also runs Docker, npm and PyPI mirrors.",
+      "alternatives": []
+    },
+    {
+      "domain": "myket.ir",
+      "name": "Myket",
+      "category": "mobile",
+      "status": "works",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/MiravaOrg/Mirava",
+      "notes": "Iranian app store; runs a Maven mirror at maven.myket.ir.",
+      "alternatives": []
+    },
+    {
+      "domain": "en-mirror.ir",
+      "name": "EN Mirror",
+      "category": "package-registry",
+      "status": "works",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/MiravaOrg/Mirava",
+      "notes": "Iranian Maven mirror (Google, Central, JitPack).",
+      "alternatives": []
+    },
+    {
+      "domain": "jamko.ir",
+      "name": "Jamko",
+      "category": "package-registry",
+      "status": "works",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://github.com/MiravaOrg/Mirava",
+      "notes": "Iranian mirror for Maven, Gradle, Android SDK, pip, NuGet and Composer.",
+      "alternatives": []
+    },
+    {
+      "domain": "hamdocker.ir",
+      "name": "Hamravesh Docker mirror",
+      "category": "container-registry",
+      "status": "works",
+      "confidence": "community-reported",
+      "lastChecked": "2026-12-09",
+      "source": "https://hamravesh.com/blog/container-registry-mirroring-and-caching/",
+      "notes": "Iranian mirror for Docker Hub, GCR, Quay and MCR.",
       "alternatives": []
     }
   ]
