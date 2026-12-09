@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hoseinfordev/sanctioned/schema/services.schema.json",
+  "title": "Sanctioned? services database",
+  "description": "Access status of web services for users located in Iran. See CONTRIBUTING.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "updated", "services"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "updated": { "type": "string", "format": "date", "description": "Date the file was last changed (YYYY-MM-DD)." },
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/service" }
+    }
+  },
+  "$defs": {
+    "hostname": {
+      "type": "string",
+      "pattern": "^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$",
+      "description": "Lowercase hostname without scheme, port, path or trailing dot. Punycode for IDNs."
+    },
+    "httpsUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "name", "category", "status", "confidence", "lastChecked", "source", "alternatives"],
+      "properties": {
+        "domain": { "$ref": "#/$defs/hostname" },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "anyOf": [
+              { "$ref": "#/$defs/hostname" },
+              { "type": "string", "pattern": "^\\*\\.", "description": "Wildcard: matches every host under the suffix, even a public suffix." }
+            ]
+          }
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "category": {
+          "enum": ["ai", "cloud", "hosting", "code-hosting", "package-registry", "container-registry", "database", "payment", "docs", "learning", "devtools", "design", "communication", "monitoring", "mobile", "freelance", "other"]
+        },
+        "status": {
+          "enum": ["works", "partial", "blocked", "vpn", "unknown"],
+          "description": "works: reachable from Iran without workarounds. partial: some features or account types restricted. blocked: the provider blocks Iranian users. vpn: filtered inside Iran. unknown: no reliable information."
+        },
+        "confidence": {
+          "enum": ["verified", "community-reported"],
+          "description": "verified ONLY when `source` is a primary source (provider's own terms/help/supported-country list) a maintainer actually read."
+        },
+        "lastChecked": { "type": "string", "format": "date" },
+        "source": {
+          "oneOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }]
+        },
+        "notes": { "type": "string", "maxLength": 280 },
+        "alternatives": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "url"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+              "url": { "$ref": "#/$defs/httpsUrl" },
+              "note": { "type": "string", "maxLength": 80 }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "confidence": { "const": "verified" } } },
+          "then": { "properties": { "source": { "$ref": "#/$defs/httpsUrl" } } }
+        }
+      ]
+    }
+  }
+}
