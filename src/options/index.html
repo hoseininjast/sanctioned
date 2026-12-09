@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sanctioned? — Settings</title>
+    <link rel="stylesheet" href="../ui/base.css" />
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="brand">
+        <img src="/icons/icon-48.png" alt="" width="40" height="40" />
+        <div>
+          <h1 data-i18n="optionsTitle">Sanctioned? — Settings</h1>
+          <p data-i18n="tagline"></p>
+        </div>
+      </header>
+
+      <section class="card">
+        <label class="row" for="language">
+          <span>
+            <strong data-i18n="optLanguage">Language</strong>
+          </span>
+          <select id="language">
+            <option value="auto" data-i18n="optLanguageAuto">Same as browser</option>
+            <option value="en">English</option>
+            <option value="fa">فارسی</option>
+          </select>
+        </label>
+
+        <label class="row" for="badgeText">
+          <span>
+            <strong data-i18n="optBadgeText"></strong>
+            <small data-i18n="optBadgeTextDesc"></small>
+          </span>
+          <input type="checkbox" id="badgeText" class="switch" />
+        </label>
+
+        <label class="row" for="heuristic">
+          <span>
+            <strong data-i18n="optHeuristic"></strong>
+            <small data-i18n="optHeuristicDesc"></small>
+            <small id="heuristic-error" class="error" hidden data-i18n="optHeuristicDenied"></small>
+          </span>
+          <input type="checkbox" id="heuristic" class="switch" />
+        </label>
+        <p id="saved" class="saved" role="status" hidden data-i18n="saved"></p>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="legend">Legend</h2>
+        <ul id="legend" class="legend"></ul>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="optPrivacyTitle">Privacy</h2>
+        <p data-i18n="optPrivacy"></p>
+        <p id="data-info" class="muted"></p>
+        <p class="muted" data-i18n="optDisclaimer"></p>
+        <p><a id="repo" target="_blank" rel="noopener" data-i18n="contribute"></a></p>
+      </section>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
