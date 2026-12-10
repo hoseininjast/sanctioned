@@ -20,7 +20,7 @@
   <img src="https://img.shields.io/badge/Firefox-128%2B-FF7139?logo=firefoxbrowser&logoColor=white" alt="Firefox 128+">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
   <br>
-  <a href="docs/SERVICES.md"><img src="https://img.shields.io/badge/services-201-0ea5e9" alt="201 services"></a>
+  <a href="docs/SERVICES.md"><img src="https://img.shields.io/badge/services-1030-0ea5e9" alt="1030 services"></a>
   <a href="#صداقت-در-داده‌ها"><img src="https://img.shields.io/badge/verified-44-16a34a" alt="44 verified"></a>
   <img src="https://img.shields.io/badge/analytics-none-success" alt="No analytics">
   <img src="https://img.shields.io/badge/remote%20calls-none-success" alt="No remote calls">
@@ -84,7 +84,7 @@
 
 هر مورد در [`data/services.json`](data/services.json) یک فیلد `confidence` دارد:
 
-- **`verified` (تأییدشده)**: `source` یک منبع *دست‌اول* است که نام ایران را آورده است: شرایط استفاده، صفحهٔ راهنما، صفحهٔ انطباق یا فهرست رسمی کشورهای پشتیبانی‌شدهٔ خودِ ارائه‌دهنده. در حال حاضر **۴۴ مورد از ۲۰۱** این شرط را دارند؛ از جمله OpenAI، Anthropic، Gemini، GitHub، GitLab، Azure، Heroku، Stripe، Wise، Shopify، Zoom، Discord، JetBrains، Unity، DeepL، ElevenLabs، CircleCI، Fastly و Google Ads/AdSense/AdMob/Maps.
+- **`verified` (تأییدشده)**: `source` یک منبع *دست‌اول* است که نام ایران را آورده است: شرایط استفاده، صفحهٔ راهنما، صفحهٔ انطباق یا فهرست رسمی کشورهای پشتیبانی‌شدهٔ خودِ ارائه‌دهنده. در حال حاضر **۴۴ مورد از ۱۰۳۰** این شرط را دارند؛ از جمله OpenAI، Anthropic، Gemini، GitHub، GitLab، Azure، Heroku، Stripe، Wise، Shopify، Zoom، Discord، JetBrains، Unity، DeepL، ElevenLabs، CircleCI، Fastly و Google Ads/AdSense/AdMob/Maps.
 - **`community-reported` (گزارش کاربران)**: بقیهٔ موارد. `source` یا به فهرست گروهی‌ای که گزارش از آن آمده اشاره می‌کند، یا به صفحهٔ شرایطی که نام ایران را *نیاورده*، یا خالی (`null`) است. پنجرهٔ افزونه این موارد را به‌وضوح برچسب می‌زند.
 
 `lastChecked` تاریخی است که یک نگه‌دارنده آخرین بار آن مورد را **بازبینی** کرده است، نه تاریخ آزمایش از داخل ایران.
@@ -101,13 +101,27 @@
 - انجمن‌های پشتیبانی ارائه‌دهنده‌ها که کارمندانشان پاسخ داده‌اند (مثلاً Netlify).
 - [ویکی‌پدیا: سانسور اینترنت در ایران](https://en.wikipedia.org/wiki/Internet_censorship_in_Iran) (برای موارد **نیاز به VPN**).
 
-سایت [شکن](https://shecan.ir/) هنگام تحقیق از بیرون ایران باز نشد، به همین دلیل هیچ داده‌ای از آن استفاده نشده است. اگر در ایران هستید و می‌توانید موارد را با شکن یا 403.online مقایسه کنید، لطفاً PR بفرستید.
+ابزار عمومی بررسی دامنهٔ [شکن](https://shecan.ir/) (آذر ۱۴۰۵) برای مقایسهٔ ۳۲ مورد استفاده شد؛ محدودیت تعداد درخواستش اجازهٔ مقایسهٔ کامل نداد. مواردی که شکن آن‌ها را فهرست کرده، در یادداشتشان این را می‌گویند. 403.online هنگام تحقیق باز نشد.
+
+بیشتر فهرست (حدود ۸۳۰ مورد) از فهرست‌های گروهی بالا وارد شده و دست‌اول **نیست**. مواردی که فقط یک فهرست نامشان را آورده، این را در یادداشت می‌گویند. سریع‌ترین راه بهترکردنشان، اسکریپت تست شبکه در پایین است.
 
 جایگزین‌ها *پیشنهاد* هستند. اگر یادداشتشان چیز دیگری نگوید، وضعیت خودشان بررسی نشده است.
 
 **هیچ موردی ساختگی نیست.** اگر موردی نادرست است، لطفاً [گزارش دهید](https://github.com/hoseininjast/sanctioned/issues/new?template=wrong-status.yml). ارزشمندترین مشارکت در این پروژه، گزارش دست‌اول از داخل ایران و لینک منبع دست‌اول است. راهنما در [CONTRIBUTING.md](CONTRIBUTING.md).
 
 فهرست کامل در [docs/SERVICES.md](docs/SERVICES.md).
+
+### تست از داخل ایران: اسکریپت بررسی شبکه
+
+[`scripts/probe.py`](scripts/probe.py) همهٔ موارد تأییدنشده را از اینترنت خودتان بررسی می‌کند و یک فایل JSON می‌سازد که می‌توانید به یک issue پیوست کنید. فقط به Python 3.8 به بالا نیاز دارد، تنظیمات پروکسی را نادیده می‌گیرد و هیچ اطلاعاتی از شما جمع نمی‌کند، جز برچسب اختیاری شبکه که خودتان می‌نویسید.
+
+اول VPN، پروکسی و DNS ضدتحریم (شکن، بگذر، 403 و…) را **خاموش** کنید، بعد:
+
+```bash
+python3 scripts/probe.py --isp "MCI mobile"
+```
+
+برای هر دامنه، DNS سیستم و پاسخ خام DNS از 1.1.1.1 و 8.8.8.8، یک درخواست HTTPS (کد وضعیت، عنوان صفحه، عبارت‌های شناخته‌شدهٔ مسدودسازی جغرافیایی) و یک درخواست HTTP ساده (برای تشخیص صفحهٔ فیلتر) ثبت می‌شود و نتیجه یکی از این‌هاست: `ok`، `geo_blocked`، `http_403`، `filtered`، `dns_blocked`، `https_interference`، `unreachable` یا `dns_fail`. با `--all` موارد تأییدشده هم بررسی می‌شوند و با `--domains file.txt` فهرست خودتان.
 
 ## حریم خصوصی
 
