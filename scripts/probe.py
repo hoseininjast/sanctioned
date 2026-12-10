@@ -3,14 +3,26 @@
 Sanctioned? network probe: test, from your own connection, whether services in
 data/services.json are reachable from Iran.
 
-Run it on a normal Iranian connection with VPN, proxy and anti-sanction DNS
-(Shecan, Begzar, 403, Electro...) all turned OFF, then send the JSON file it
-writes to the maintainers (or attach it to a GitHub issue).
+Turn OFF anti-sanction DNS (Shecan, Begzar, 403, Electro...). A VPN/proxy
+client may stay on:
 
-    python3 scripts/probe.py                # every entry that is not "verified"
-    python3 scripts/probe.py --all          # every entry
+  * "system proxy" mode (v2rayN, Nekoray, Hiddify, V2Box...): nothing to do,
+    the probe never uses proxies.
+  * TUN / "enhanced" / VPN mode (Clash, sing-box, v2rayN TUN...): the probe
+    binds its sockets to your real network card (Wi-Fi/Ethernet) so traffic
+    skips the tunnel. It finds the card itself on macOS and Linux; otherwise
+    pass --interface (macOS/Linux) or --source-ip (Windows, Linux).
+
+Before testing, it checks a few sites that are filtered in Iran (YouTube, X,
+Instagram). If they all load, your traffic is still going through a VPN and
+the probe stops, so no wrong results get recorded.
+
+    python3 scripts/probe.py                    # every entry that is not "verified"
+    python3 scripts/probe.py --all              # every entry
     python3 scripts/probe.py --domains my.txt   # one domain per line
     python3 scripts/probe.py --isp "MCI mobile" # optional label for your network
+    python3 scripts/probe.py --interface en0    # force a network card
+    python3 scripts/probe.py --source-ip 192.168.1.20   # force a local address
 
 Only the Python standard library is used (Python 3.8+). Nothing is sent
 anywhere except the test requests to each site itself. The output contains no
@@ -30,23 +42,29 @@ import os
 import platform
 import random
 import re
+import shutil
 import socket
 import ssl
 import struct
+import subprocess
 import sys
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-VERSION = 1
+VERSION = 2
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 # Iran's national filter answers DNS with these, or redirects HTTP to them.
 FILTER_NETS = [ipaddress.ip_network("10.10.34.0/24")]
 FILTER_HOSTS = ("peyvandha.ir", "10.10.34.34", "10.10.34.35", "10.10.34.36")
+# Clash/sing-box "fake-ip" DNS answers live here: a sure sign of a TUN client.
+FAKE_IP_NET = ipaddress.ip_network("198.18.0.0/15")
 PUBLIC_DNS = ["1.1.1.1", "8.8.8.8"]
+# Filtered inside Iran: if all of these load, traffic is not direct.
+CANARIES = ["youtube.com", "x.com", "instagram.com"]
+TUN_PREFIXES = ("utun", "tun", "tap", "wg", "ppp", "ipsec", "wintun", "clash", "sing", "meta", "nekoray", "tailscale", "zt")
 
 # Same idea as src/content/detector.ts: phrases of geo/sanctions block pages.
 PATTERNS = [
@@ -66,14 +84,128 @@ PATTERNS = [
 PATTERNS = [(pid, re.compile(rx, re.I)) for pid, rx in PATTERNS]
 
 
+# ------------------------------------------------------- network path ------
+
+class Path_:
+    """How sockets leave the machine: default route, or pinned to a card/address."""
+    ifname: str | None = None
+    source_ip: str | None = None
+    use_raw_dns: bool = False   # system resolver is a TUN fake-ip resolver
+    dns_server: str = "1.1.1.1"
+
+    @classmethod
+    def pinned(cls) -> bool:
+        return bool(cls.ifname or cls.source_ip)
+
+
+def new_socket(kind: int = socket.SOCK_STREAM) -> socket.socket:
+    s = socket.socket(socket.AF_INET, kind)
+    if Path_.ifname:
+        if sys.platform == "darwin":
+            s.setsockopt(socket.IPPROTO_IP, 25, socket.if_nametoindex(Path_.ifname))  # IP_BOUND_IF
+        elif sys.platform.startswith("linux"):
+            s.setsockopt(socket.SOL_SOCKET, 25, Path_.ifname.encode() + b"\0")  # SO_BINDTODEVICE
+    if Path_.source_ip:
+        s.bind((Path_.source_ip, 0))
+    return s
+
+
+def run(cmd: list[str]) -> str:
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=5).stdout
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def default_interface() -> str | None:
+    if sys.platform == "darwin":
+        m = re.search(r"interface:\s*(\S+)", run(["route", "-n", "get", "default"]))
+        return m.group(1) if m else None
+    if sys.platform.startswith("linux") and shutil.which("ip"):
+        m = re.search(r"\bdev\s+(\S+)", run(["ip", "-4", "route", "get", "1.1.1.1"]))
+        return m.group(1) if m else None
+    return None
+
+
+def physical_interface() -> tuple[str, str] | None:
+    """A non-tunnel card with an IPv4 address and a default gateway."""
+    if sys.platform == "darwin":
+        for line in run(["networksetup", "-listnetworkserviceorder"]).splitlines():
+            m = re.search(r"Device:\s*(en\d+)\)", line)
+            if m:
+                ip = run(["ipconfig", "getifaddr", m.group(1)]).strip()
+                if ip:
+                    return m.group(1), ip
+        for n in range(0, 9):
+            ip = run(["ipconfig", "getifaddr", f"en{n}"]).strip()
+            if ip:
+                return f"en{n}", ip
+    elif sys.platform.startswith("linux") and shutil.which("ip"):
+        for line in run(["ip", "-4", "route", "show", "default"]).splitlines():
+            m = re.search(r"\bdev\s+(\S+)", line)
+            if m and not m.group(1).startswith(TUN_PREFIXES):
+                a = re.search(r"inet\s+([\d.]+)", run(["ip", "-4", "addr", "show", "dev", m.group(1)]))
+                if a:
+                    return m.group(1), a.group(1)
+    return None
+
+
+def system_resolver_is_fake() -> bool:
+    try:
+        ips = {i[4][0] for i in socket.getaddrinfo("example.com", 443, socket.AF_INET)}
+    except Exception:  # noqa: BLE001
+        return False
+    return any(ipaddress.ip_address(ip) in FAKE_IP_NET for ip in ips)
+
+
+def setup_path(args) -> dict:
+    info: dict = {"mode": "direct"}
+    if args.interface or args.source_ip:
+        Path_.ifname, Path_.source_ip = args.interface, args.source_ip
+        info.update(mode="pinned-by-user")
+    else:
+        dev = default_interface()
+        tun = bool(dev and dev.startswith(TUN_PREFIXES))
+        fake = system_resolver_is_fake()
+        info.update(default_interface_is_tunnel=tun, fake_ip_dns=fake)
+        if tun or fake:
+            phys = physical_interface()
+            if phys:
+                Path_.ifname = phys[0] if sys.platform != "win32" else None
+                info.update(mode="pinned-auto")
+                print(f"TUN/VPN detected: sending probe traffic through {phys[0]} instead of the tunnel.")
+            else:
+                print("TUN/VPN detected but no physical network card was found.\n"
+                      "Pass --interface NAME (macOS/Linux) or --source-ip YOUR_LAN_IP (Windows).")
+    if Path_.pinned():
+        Path_.use_raw_dns = True
+        Path_.dns_server = args.dns
+        try:  # SO_BINDTODEVICE needs root on Linux; fall back to the card's address
+            new_socket().close()
+        except PermissionError:
+            phys = physical_interface()
+            if Path_.ifname and phys and phys[0] == Path_.ifname:
+                print(f"Binding to {Path_.ifname} needs root; using its address instead (or run with sudo).")
+                Path_.ifname, Path_.source_ip = None, phys[1]
+            else:
+                raise
+    elif system_resolver_is_fake():
+        Path_.use_raw_dns = True
+        Path_.dns_server = args.dns
+    info["dns"] = "raw:" + Path_.dns_server if Path_.use_raw_dns else "system"
+    return info
+
+
 # ---------------------------------------------------------------- DNS ------
 
 def system_dns(host: str, timeout: float) -> dict:
-    socket.setdefaulttimeout(timeout)
     try:
-        infos = socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
+        infos = socket.getaddrinfo(host, 443, socket.AF_INET, proto=socket.IPPROTO_TCP)
         ips = sorted({i[4][0] for i in infos})
-        return {"ok": True, "ips": ips}
+        out = {"ok": True, "ips": ips}
+        if any(ipaddress.ip_address(ip) in FAKE_IP_NET for ip in ips):
+            out["fake_ip"] = True
+        return out
     except socket.gaierror as e:
         return {"ok": False, "error": f"gaierror:{e.errno}"}
     except Exception as e:  # noqa: BLE001
@@ -81,13 +213,13 @@ def system_dns(host: str, timeout: float) -> dict:
 
 
 def raw_dns_a(host: str, server: str, timeout: float) -> dict:
-    """Minimal DNS A query over UDP, to compare with the system resolver."""
+    """Minimal DNS A query over UDP, on the same network path as everything else."""
     qid = random.randint(0, 0xFFFF)
     q = struct.pack(">HHHHHH", qid, 0x0100, 1, 0, 0, 0)
     for label in host.split("."):
         q += bytes([len(label)]) + label.encode("idna")
     q += b"\x00" + struct.pack(">HH", 1, 1)
-    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s = new_socket(socket.SOCK_DGRAM)
     s.settimeout(timeout)
     try:
         s.sendto(q, (server, 53))
@@ -125,6 +257,24 @@ def raw_dns_a(host: str, server: str, timeout: float) -> dict:
         return {"ok": False, "error": f"parse:{type(e).__name__}"}
 
 
+def resolve(host: str, timeout: float) -> str:
+    """The IPv4 address to connect to, through the configured path."""
+    try:
+        ipaddress.ip_address(host)
+        return host
+    except ValueError:
+        pass
+    if Path_.use_raw_dns:
+        r = raw_dns_a(host, Path_.dns_server, min(timeout, 5))
+        if r.get("ok") and r.get("ips"):
+            return r["ips"][0]
+        raise OSError(f"dns_error: {r.get('error') or 'rcode ' + str(r.get('rcode'))}")
+    try:
+        return socket.getaddrinfo(host, 443, socket.AF_INET, proto=socket.IPPROTO_TCP)[0][4][0]
+    except socket.gaierror as e:
+        raise OSError(f"dns_error: getaddrinfo {e.errno}") from e
+
+
 def is_filter_ip(ip: str) -> bool:
     try:
         a = ipaddress.ip_address(ip)
@@ -134,22 +284,67 @@ def is_filter_ip(ip: str) -> bool:
 
 
 # --------------------------------------------------------------- HTTP ------
+# Hand-rolled on http.client so every socket goes direct (never via a proxy,
+# whatever the OS proxy settings say) and through the pinned card if any.
 
-NO_PROXY = urllib.request.build_opener(
-    urllib.request.ProxyHandler({}),
-    urllib.request.HTTPSHandler(context=ssl.create_default_context()),
-)
+TLS = ssl.create_default_context()
+
+
+class _Conn(http.client.HTTPConnection):
+    def __init__(self, host: str, port: int, timeout: float, tls: bool):
+        super().__init__(host, port, timeout=timeout)
+        self._tls = tls
+
+    def connect(self):
+        ip = resolve(self.host, self.timeout)
+        s = new_socket()
+        s.settimeout(self.timeout)
+        try:
+            s.connect((ip, self.port))
+            if self._tls:
+                s = TLS.wrap_socket(s, server_hostname=self.host)
+        except Exception:
+            s.close()
+            raise
+        self.sock = s
+
+
+def get(url: str, timeout: float, follow: int = 5, max_body: int = 131072) -> dict:
+    """GET url, following up to `follow` redirects. Returns status, headers, body, final url."""
+    for _ in range(follow + 1):
+        u = urllib.parse.urlsplit(url)
+        tls = u.scheme == "https"
+        c = _Conn(u.hostname, u.port or (443 if tls else 80), timeout, tls)
+        try:
+            c.request("GET", (u.path or "/") + (f"?{u.query}" if u.query else ""),
+                      headers={"User-Agent": UA, "Accept": "text/html,*/*", "Accept-Language": "en-US,en;q=0.8"})
+            r = c.getresponse()
+            body = r.read(max_body)
+            loc = r.getheader("Location")
+            res = {"status": r.status, "server": (r.getheader("Server") or "")[:40], "location": loc, "body": body, "url": url}
+        finally:
+            c.close()
+        if follow and r.status in (301, 302, 303, 307, 308) and loc:
+            nxt = urllib.parse.urljoin(url, loc)
+            if any(f in nxt for f in FILTER_HOSTS):
+                return res
+            url = nxt
+            continue
+        return res
+    return res
 
 
 def classify_error(e: BaseException) -> str:
     s = f"{type(e).__name__}: {e}".lower()
+    if s.startswith("oserror: dns_error") or "dns_error" in s:
+        return "dns_error"
     if "timed out" in s or isinstance(e, socket.timeout):
         return "timeout"
     if "reset" in s:
         return "reset"
     if "refused" in s:
         return "refused"
-    if "certificate" in s or "ssl" in s or "tls" in s:
+    if "certificate" in s or "ssl" in s or "tls" in s or "eof occurred" in s:
         return "tls_error"
     if "name or service" in s or "nodename" in s or "getaddrinfo" in s or "no address" in s:
         return "dns_error"
@@ -173,22 +368,13 @@ def page_info(body: bytes) -> dict:
 
 
 def https_get(host: str, timeout: float) -> dict:
-    url = f"https://{host}/"
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*", "Accept-Language": "en-US,en;q=0.8"})
     t0 = time.monotonic()
     try:
-        with NO_PROXY.open(req, timeout=timeout) as r:
-            body = r.read(131072)
-            out = {"ok": True, "status": r.status, "final_host": urllib.parse.urlsplit(r.geturl()).hostname, "server": r.headers.get("Server", "")[:40]}
-    except urllib.error.HTTPError as e:
-        try:
-            body = e.read(131072)
-        except Exception:  # noqa: BLE001
-            body = b""
-        out = {"ok": True, "status": e.code, "final_host": urllib.parse.urlsplit(e.geturl() or url).hostname, "server": (e.headers.get("Server", "") if e.headers else "")[:40]}
+        r = get(f"https://{host}/", timeout)
     except Exception as e:  # noqa: BLE001
         return {"ok": False, "error": classify_error(e), "ms": int((time.monotonic() - t0) * 1000)}
-    out.update(page_info(body))
+    out = {"ok": True, "status": r["status"], "final_host": urllib.parse.urlsplit(r["url"]).hostname, "server": r["server"]}
+    out.update(page_info(r["body"]))
     out["ms"] = int((time.monotonic() - t0) * 1000)
     return out
 
@@ -196,29 +382,24 @@ def https_get(host: str, timeout: float) -> dict:
 def http_plain(host: str, timeout: float) -> dict:
     """Plain HTTP without following redirects: Iran's filter redirects/iframes to 10.10.34.x."""
     try:
-        c = http.client.HTTPConnection(host, 80, timeout=timeout)
-        c.request("GET", "/", headers={"User-Agent": UA, "Host": host})
-        r = c.getresponse()
-        body = r.read(8192).decode("utf-8", "replace")
-        loc = r.getheader("Location", "") or ""
-        c.close()
-        filtered = any(f in loc for f in FILTER_HOSTS) or any(f in body for f in FILTER_HOSTS)
-        return {"ok": True, "status": r.status, "location_host": urllib.parse.urlsplit(loc).hostname if loc else None, "filter_page": filtered}
+        r = get(f"http://{host}/", timeout, follow=0, max_body=8192)
     except Exception as e:  # noqa: BLE001
         return {"ok": False, "error": classify_error(e)}
+    loc = r["location"] or ""
+    body = r["body"].decode("utf-8", "replace")
+    filtered = any(f in loc for f in FILTER_HOSTS) or any(f in body for f in FILTER_HOSTS)
+    return {"ok": True, "status": r["status"], "location_host": urllib.parse.urlsplit(loc).hostname if loc else None, "filter_page": filtered}
 
 
 # ------------------------------------------------------------ verdict ------
 
 def verdict(r: dict) -> str:
     sysdns, https, http = r["dns"]["system"], r["https"], r["http"]
-    if sysdns.get("ok") and any(is_filter_ip(ip) for ip in sysdns.get("ips", [])):
+    dns_ips = sysdns.get("ips", []) if sysdns.get("ok") and not sysdns.get("fake_ip") else []
+    if any(is_filter_ip(ip) for ip in dns_ips) or any(is_filter_ip(ip) for v in r["dns"]["public"].values() for ip in v.get("ips", [])):
         return "filtered"
     if http.get("filter_page"):
         return "filtered"
-    if not sysdns.get("ok"):
-        public_ok = any(v.get("ok") and v.get("ips") for v in r["dns"]["public"].values())
-        return "dns_blocked" if public_ok else "dns_fail"
     if https.get("ok"):
         if https.get("pattern"):
             return "geo_blocked"
@@ -227,6 +408,9 @@ def verdict(r: dict) -> str:
         if https["status"] >= 500:
             return "server_error"
         return "ok"
+    if https.get("error") == "dns_error" or not sysdns.get("ok"):
+        public_ok = any(v.get("ok") and v.get("ips") for v in r["dns"]["public"].values())
+        return "dns_blocked" if public_ok else "dns_fail"
     if https.get("error") in ("reset", "timeout", "tls_error") and http.get("ok") and not http.get("filter_page"):
         return "https_interference"
     return "unreachable"
@@ -242,6 +426,13 @@ def probe(host: str, timeout: float) -> dict:
     return r
 
 
+def path_check(timeout: float) -> dict:
+    """Filtered-in-Iran sites must NOT load on a direct Iranian connection."""
+    with cf.ThreadPoolExecutor(max_workers=len(CANARIES)) as ex:
+        res = dict(zip(CANARIES, ex.map(lambda h: probe(h, timeout)["verdict"], CANARIES)))
+    return {"canaries": res, "direct": not all(v == "ok" for v in res.values())}
+
+
 # --------------------------------------------------------------- main ------
 
 def load_domains(args) -> list[dict]:
@@ -250,7 +441,8 @@ def load_domains(args) -> list[dict]:
         return [{"domain": l.strip().lower(), "status": None, "confidence": None} for l in lines if l.strip() and not l.startswith("#")]
     src = args.data
     if src.startswith("http"):
-        with NO_PROXY.open(src, timeout=30) as r:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(src, timeout=30) as r:
             data = json.loads(r.read())
     else:
         data = json.loads(Path(src).read_text(encoding="utf-8"))
@@ -269,19 +461,33 @@ def main() -> int:
     p.add_argument("--domains", help="text file with one domain per line (overrides --data)")
     p.add_argument("--all", action="store_true", help="also test entries that are already verified")
     p.add_argument("--isp", default="", help="optional label for your network, e.g. 'Irancell 4G'")
+    p.add_argument("--interface", help="send traffic through this network card (e.g. en0, wlan0), skipping a TUN/VPN")
+    p.add_argument("--source-ip", help="bind to this local IPv4 address (your Wi-Fi/Ethernet address), skipping a TUN/VPN")
+    p.add_argument("--dns", default="1.1.1.1", help="DNS server used when the system resolver can't be trusted (TUN). Default 1.1.1.1")
+    p.add_argument("--force", action="store_true", help="run even if the path check says traffic goes through a VPN")
     p.add_argument("--workers", type=int, default=16)
     p.add_argument("--timeout", type=float, default=12.0)
     p.add_argument("--out", help="output file (default: probe-results-<date>.json)")
     args = p.parse_args()
+    socket.setdefaulttimeout(args.timeout)
 
-    proxy_vars = [k for k in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy") if os.environ.get(k)]
-    if proxy_vars:
-        print(f"note: proxy variables set ({', '.join(proxy_vars)}); they are ignored, requests go direct.")
-    print("Make sure VPN and anti-sanction DNS (Shecan, Begzar, 403...) are OFF, or the results are useless.\n")
+    print("Proxies are never used. Turn OFF anti-sanction DNS (Shecan, Begzar, 403...).")
+    path = setup_path(args)
+    print(f"Network path: {path['mode']}, DNS: {path['dns']}")
+
+    print("Checking that traffic really goes direct (YouTube, X, Instagram should be filtered)...")
+    pc = path_check(args.timeout)
+    print("  " + ", ".join(f"{k}: {v}" for k, v in pc["canaries"].items()))
+    if not pc["direct"]:
+        print("\nAll filtered sites loaded: your traffic is still going through a VPN/tunnel.\n"
+              "Results would be wrong. Try --interface en0 (macOS), --interface wlan0 with sudo (Linux)\n"
+              "or --source-ip <your Wi-Fi IP> (Windows), or turn the VPN off. Use --force to run anyway.")
+        if not args.force:
+            return 2
 
     items = load_domains(args)
     known = {i["domain"]: i for i in items}
-    print(f"Testing {len(items)} domains with {args.workers} workers (timeout {args.timeout}s)...")
+    print(f"\nTesting {len(items)} domains with {args.workers} workers (timeout {args.timeout}s)...")
 
     started = dt.datetime.now(dt.timezone.utc)
     results = []
@@ -312,7 +518,8 @@ def main() -> int:
         "isp_label": args.isp,
         "python": platform.python_version(),
         "os": platform.system(),
-        "proxy_env_ignored": bool(proxy_vars),
+        "path": {k: v for k, v in path.items()},
+        "path_check": pc,
         "summary": counts,
         "results": results,
     }
