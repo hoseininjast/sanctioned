@@ -20,7 +20,7 @@
   <img src="https://img.shields.io/badge/Firefox-128%2B-FF7139?logo=firefoxbrowser&logoColor=white" alt="Firefox 128+">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
   <br>
-  <a href="docs/SERVICES.md"><img src="https://img.shields.io/badge/services-1030-0ea5e9" alt="1030 services"></a>
+  <a href="docs/SERVICES.md"><img src="https://img.shields.io/badge/services-1024-0ea5e9" alt="1024 services"></a>
   <a href="#صداقت-در-داده‌ها"><img src="https://img.shields.io/badge/verified-44-16a34a" alt="44 verified"></a>
   <img src="https://img.shields.io/badge/analytics-none-success" alt="No analytics">
   <img src="https://img.shields.io/badge/remote%20calls-none-success" alt="No remote calls">
@@ -84,7 +84,7 @@
 
 هر مورد در [`data/services.json`](data/services.json) یک فیلد `confidence` دارد:
 
-- **`verified` (تأییدشده)**: `source` یک منبع *دست‌اول* است که نام ایران را آورده است: شرایط استفاده، صفحهٔ راهنما، صفحهٔ انطباق یا فهرست رسمی کشورهای پشتیبانی‌شدهٔ خودِ ارائه‌دهنده. در حال حاضر **۴۴ مورد از ۱۰۳۰** این شرط را دارند؛ از جمله OpenAI، Anthropic، Gemini، GitHub، GitLab، Azure، Heroku، Stripe، Wise، Shopify، Zoom، Discord، JetBrains، Unity، DeepL، ElevenLabs، CircleCI، Fastly و Google Ads/AdSense/AdMob/Maps.
+- **`verified` (تأییدشده)**: `source` یک منبع *دست‌اول* است که نام ایران را آورده است: شرایط استفاده، صفحهٔ راهنما، صفحهٔ انطباق یا فهرست رسمی کشورهای پشتیبانی‌شدهٔ خودِ ارائه‌دهنده. در حال حاضر **۴۴ مورد از ۱۰۲۴** این شرط را دارند؛ از جمله OpenAI، Anthropic، Gemini، GitHub، GitLab، Azure، Heroku، Stripe، Wise، Shopify، Zoom، Discord، JetBrains، Unity، DeepL، ElevenLabs، CircleCI، Fastly و Google Ads/AdSense/AdMob/Maps.
 - **`community-reported` (گزارش کاربران)**: بقیهٔ موارد. `source` یا به فهرست گروهی‌ای که گزارش از آن آمده اشاره می‌کند، یا به صفحهٔ شرایطی که نام ایران را *نیاورده*، یا خالی (`null`) است. پنجرهٔ افزونه این موارد را به‌وضوح برچسب می‌زند.
 
 `lastChecked` تاریخی است که یک نگه‌دارنده آخرین بار آن مورد را **بازبینی** کرده است، نه تاریخ آزمایش از داخل ایران.
@@ -103,7 +103,7 @@
 
 ابزار عمومی بررسی دامنهٔ [شکن](https://shecan.ir/) (آذر ۱۴۰۵) برای مقایسهٔ ۳۲ مورد استفاده شد؛ محدودیت تعداد درخواستش اجازهٔ مقایسهٔ کامل نداد. مواردی که شکن آن‌ها را فهرست کرده، در یادداشتشان این را می‌گویند. 403.online هنگام تحقیق باز نشد.
 
-بیشتر فهرست (حدود ۸۳۰ مورد) از فهرست‌های گروهی بالا وارد شده و دست‌اول **نیست**. مواردی که فقط یک فهرست نامشان را آورده، این را در یادداشت می‌گویند. سریع‌ترین راه بهترکردنشان، اسکریپت تست شبکه در پایین است.
+بیشتر فهرست (حدود ۸۳۰ مورد) از فهرست‌های گروهی بالا وارد شده و دست‌اول **نیست**. مواردی که فقط یک فهرست نامشان را آورده، این را در یادداشت می‌گویند. سریع‌ترین راه بهترکردنشان، اسکریپت تست شبکه در پایین است. اولین اجرای آن از داخل ایران (مخابرات، ۱۹ آذر ۱۴۰۵) اعمال شده است: ۵۲۹ سایتی که صفحهٔ اصلی‌شان باز می‌شود به **محدودیت جزئی** رفتند، ۲۲ سایت فیلترشده به **نیاز به VPN**، و ۶ دامنهٔ ازکارافتاده حذف شدند. یادداشت هر مورد تست‌شده می‌گوید چه دیده شد.
 
 جایگزین‌ها *پیشنهاد* هستند. اگر یادداشتشان چیز دیگری نگوید، وضعیت خودشان بررسی نشده است.
 

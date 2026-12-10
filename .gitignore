@@ -4,3 +4,6 @@ release/
 .shots/
 *.log
 .DS_Store
+
+# network probe output (send it in an issue instead)
+probe-results-*.json

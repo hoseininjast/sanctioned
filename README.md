@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/Firefox-128%2B-FF7139?logo=firefoxbrowser&logoColor=white" alt="Firefox 128+">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
   <br>
-  <a href="docs/SERVICES.md"><img src="https://img.shields.io/badge/services-1030-0ea5e9" alt="1030 services"></a>
+  <a href="docs/SERVICES.md"><img src="https://img.shields.io/badge/services-1024-0ea5e9" alt="1024 services"></a>
   <a href="#data-honesty"><img src="https://img.shields.io/badge/verified-44-16a34a" alt="44 verified"></a>
   <img src="https://img.shields.io/badge/analytics-none-success" alt="No analytics">
   <img src="https://img.shields.io/badge/remote%20calls-none-success" alt="No remote calls">
@@ -82,7 +82,7 @@ Developers in Iran lose hours to sites that fail quietly: a `403` at `docker pul
 
 Every entry in [`data/services.json`](data/services.json) has a `confidence` field:
 
-- **`verified`**: the `source` is a *primary* source that names Iran: the provider's own terms, help article, compliance page or official supported-countries list. Today **44 of 1,030** entries qualify, for example OpenAI, Anthropic, Gemini, GitHub, GitLab, Azure, Heroku, Stripe, Wise, Shopify, Zoom, Discord, JetBrains, Unity, DeepL, ElevenLabs, CircleCI, Fastly and Google Ads/AdSense/AdMob/Maps.
+- **`verified`**: the `source` is a *primary* source that names Iran: the provider's own terms, help article, compliance page or official supported-countries list. Today **44 of 1,024** entries qualify, for example OpenAI, Anthropic, Gemini, GitHub, GitLab, Azure, Heroku, Stripe, Wise, Shopify, Zoom, Discord, JetBrains, Unity, DeepL, ElevenLabs, CircleCI, Fastly and Google Ads/AdSense/AdMob/Maps.
 - **`community-reported`**: everything else. The `source` points to the community list the report came from, or to a generic terms page that does *not* name Iran, or is `null`. The popup labels these clearly.
 
 `lastChecked` is the date a maintainer last **reviewed** the entry, not the date someone tested it from Iran.
@@ -101,7 +101,7 @@ The seed data (December 2026) was compiled from:
 
 [Shecan](https://shecan.ir/)'s public domain checker was used (December 2026) to cross-check 32 entries; its rate limit stopped a full comparison. Entries it lists say so in their notes. 403.online did not load during research.
 
-Most of the list (about 830 entries) is imported from the community lists above and is **not** first-hand. Entries that only one list names say so. The fastest way to improve them is the network probe below.
+Most of the list (about 830 entries) is imported from the community lists above and is **not** first-hand. Entries that only one list names say so. The fastest way to improve them is the network probe below. A first run from Iran (Mokhaberat, 10 December 2026) has been applied: 529 listed sites whose homepage loads moved to **Partially restricted**, 22 filtered ones to **Needs VPN**, and 6 dead domains were removed. Each tested entry says what was seen in its notes.
 
 Alternatives are *suggestions*. Unless a note says otherwise, their own status has not been checked.
 
