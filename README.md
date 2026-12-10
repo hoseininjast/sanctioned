@@ -111,9 +111,16 @@ Browse the full list in [docs/SERVICES.md](docs/SERVICES.md).
 
 ### Test from Iran: the network probe
 
-[`scripts/probe.py`](scripts/probe.py) checks every non-verified entry from your own connection and writes a JSON file you can attach to an issue. It needs only Python 3.8+, ignores proxy settings and collects nothing about you except an optional network label you type.
+[`scripts/probe.py`](scripts/probe.py) checks every non-verified entry from your own connection and writes a JSON file you can attach to an issue. It needs only Python 3.8+ and collects nothing about you except an optional network label you type.
 
-Turn **off** VPN, proxies and anti-sanction DNS (Shecan, Begzar, 403…) first, then:
+Turn **off** anti-sanction DNS (Shecan, Begzar, 403…). Your VPN client can stay on:
+
+- **System-proxy mode** (v2rayN, Nekoray, Hiddify, V2Box…): nothing to do. The probe never uses proxies.
+- **TUN / VPN mode** (Clash, sing-box, v2rayN TUN…): the probe sends its traffic through your real network card instead of the tunnel. It finds the card on macOS and Linux; otherwise pass `--interface en0` (macOS), `--interface wlan0` with `sudo` (Linux) or `--source-ip <your Wi-Fi IP>` (Windows).
+
+Before testing, it checks that YouTube, X and Instagram are filtered. If they all load, traffic is still tunneled and it stops instead of recording wrong results.
+
+Then run:
 
 ```bash
 python3 scripts/probe.py --isp "MCI mobile"

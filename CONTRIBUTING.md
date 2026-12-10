@@ -11,7 +11,7 @@ Thanks for helping! The most valuable contributions are **data corrections backe
 
 ## Report or fix a status
 
-**In Iran?** Run [`scripts/probe.py`](scripts/probe.py) with VPN and anti-sanction DNS off and attach the JSON it writes to an issue. It tests every non-verified entry at once. See the README for details.
+**In Iran?** Run [`scripts/probe.py`](scripts/probe.py) with anti-sanction DNS off (a VPN client can stay on) and attach the JSON it writes to an issue. It tests every non-verified entry at once. See the README for details.
 
 **No time for a PR?** Click **Report wrong status** in the extension popup. It opens a prefilled [issue form](https://github.com/hoseininjast/sanctioned/issues/new?template=wrong-status.yml). For a site that isn't listed, use [Add a service](https://github.com/hoseininjast/sanctioned/issues/new?template=new-service.yml).
 
