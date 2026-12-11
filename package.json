@@ -1,6 +1,6 @@
 {
   "name": "sanctioned-extension",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Browser extension that tells you whether the site you are on blocks or restricts users in Iran, and suggests alternatives.",
   "license": "MIT",

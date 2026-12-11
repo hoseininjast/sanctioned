@@ -9,7 +9,7 @@
   globalThis.browser = {
     tabs: { query: async () => [{ id: 1, url: q.get('url') || 'https://example.com' }], create: noop },
     storage: { local: area, session: area },
-    runtime: { sendMessage: async () => detection, openOptionsPage: noop, getManifest: () => ({ version: '0.1.0' }) },
+    runtime: { sendMessage: async () => detection, openOptionsPage: noop, getManifest: () => ({ version: '0.2.0' }) },
     i18n: { getUILanguage: () => settings.language },
     permissions: { contains: async () => settings.heuristic, request: async () => true, remove: async () => true },
   };
