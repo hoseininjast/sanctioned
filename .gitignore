@@ -7,3 +7,7 @@ release/
 
 # network probe output (send it in an issue instead)
 probe-results-*.json
+
+# python cache from scripts/
+__pycache__/
+*.pyc

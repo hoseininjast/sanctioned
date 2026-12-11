@@ -1,0 +1,62 @@
+name: Data health
+
+on:
+  schedule:
+    # First day of every month, 04:00 UTC.
+    - cron: '0 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  data-health:
+    name: Dead domains and broken sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # DNS lookups and source-URL requests only. Service availability is
+      # never probed from a GitHub runner: its IP would give meaningless results.
+      - name: Build report
+        run: node scripts/data-health.mjs > data-health.md
+
+      - name: Check data was not modified
+        run: git diff --exit-code -- data/
+
+      - name: Open or update the single data-health issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('data-health.md', 'utf8');
+            const title = 'Data health: dead domains and broken source URLs';
+            const repo = { owner: context.repo.owner, repo: context.repo.repo };
+
+            const open = await github.rest.issues.listForRepo({ ...repo, state: 'open', per_page: 100 });
+            const existing = open.data.find((issue) => issue.title === title && !issue.pull_request);
+            const healthy = body.includes('No dead domains or broken source URLs found');
+
+            if (healthy) {
+              if (existing) {
+                await github.rest.issues.createComment({
+                  ...repo, issue_number: existing.number,
+                  body: 'All listed domains and source URLs look healthy again. Closing.',
+                });
+                await github.rest.issues.update({ ...repo, issue_number: existing.number, state: 'closed' });
+              }
+              core.info('No findings.');
+              return;
+            }
+
+            if (existing) {
+              await github.rest.issues.update({ ...repo, issue_number: existing.number, body });
+              core.info(`Updated issue #${existing.number}`);
+            } else {
+              const created = await github.rest.issues.create({ ...repo, title, body });
+              core.info(`Opened issue #${created.data.number}`);
+            }
