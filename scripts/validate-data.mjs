@@ -40,6 +40,18 @@ services.forEach((s, i) => {
   if (s.lastChecked > today) errors.push(`${where}: lastChecked ${s.lastChecked} is in the future`);
   if (s.confidence === 'verified' && !s.source) errors.push(`${where}: verified entries need a source`);
   if (s.status === 'unknown' && s.confidence === 'verified') errors.push(`${where}: an unknown status cannot be verified`);
+  const checkUrls = new Set();
+  for (const c of s.checks ?? []) {
+    if (typeof c?.url !== 'string') continue;
+    if (checkUrls.has(c.url)) errors.push(`${where}: duplicate check URL ${c.url}`);
+    checkUrls.add(c.url);
+    try {
+      const host = new URL(c.url).hostname;
+      if (host === s.domain || host.endsWith(`.${s.domain}`)) continue;
+      // A check on another domain is fine (registry.npmjs.org for npmjs.com),
+      // but a typo'd host should still be caught by a reviewer, not CI.
+    } catch { /* reported by schema */ }
+  }
   for (const a of s.alternatives ?? []) {
     try {
       const host = new URL(a.url).hostname;

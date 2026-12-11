@@ -27,7 +27,23 @@ export type Category =
   | 'monitoring'
   | 'mobile'
   | 'freelance'
+  | 'gaming'
+  | 'media'
+  | 'shopping'
+  | 'advertising'
+  | 'security'
+  | 'hardware'
+  | 'productivity'
+  | 'seo'
   | 'other';
+
+export type CheckKind = 'signin' | 'signup' | 'api' | 'download' | 'registry' | 'docs' | 'app';
+
+/** A documented endpoint tested by the network probe, in addition to the homepage. */
+export interface Check {
+  url: string;
+  kind: CheckKind;
+}
 
 export interface Alternative {
   name: string;
@@ -51,6 +67,8 @@ export interface Service {
   source: string | null;
   /** Optional short explanation (English). */
   notes?: string;
+  /** Optional deep endpoints (sign-in, API, registry, download…) tested by the probe. */
+  checks?: Check[];
   alternatives: Alternative[];
 }
 

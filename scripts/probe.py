@@ -53,7 +53,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-VERSION = 2
+VERSION = 3
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 # Iran's national filter answers DNS with these, or redirects HTTP to them.
@@ -62,6 +62,9 @@ FILTER_HOSTS = ("peyvandha.ir", "10.10.34.34", "10.10.34.35", "10.10.34.36")
 # Clash/sing-box "fake-ip" DNS answers live here: a sure sign of a TUN client.
 FAKE_IP_NET = ipaddress.ip_network("198.18.0.0/15")
 PUBLIC_DNS = ["1.1.1.1", "8.8.8.8"]
+# A blocked core check means the service is blocked, not just partially limited.
+CORE_KINDS = {"signin", "api", "registry", "download"}
+BOT_TITLES = ("just a moment", "checking your browser")
 # Filtered inside Iran: if all of these load, traffic is not direct.
 CANARIES = ["youtube.com", "x.com", "instagram.com"]
 TUN_PREFIXES = ("utun", "tun", "tap", "wg", "ppp", "ipsec", "wintun", "clash", "sing", "meta", "nekoray", "tailscale", "zt")
@@ -367,6 +370,80 @@ def page_info(body: bytes) -> dict:
     return {"title": title, "pattern": pattern, "text_len": len(plain)}
 
 
+def is_bot_check(title: str) -> bool:
+    t = (title or "").lower()
+    return any(b in t for b in BOT_TITLES)
+
+
+def check_verdict(c: dict) -> str:
+    """reachable | blocked | inconclusive, for one deep check (task rules)."""
+    if c.get("filter_page"):
+        return "blocked"
+    if c.get("error") == "reset":
+        return "blocked"
+    if c.get("error"):
+        return "inconclusive"
+    if c.get("pattern"):
+        return "blocked"
+    status = c.get("status")
+    if status in (403, 451):
+        return "inconclusive" if is_bot_check(c.get("title", "")) else "blocked"
+    if status is not None and (200 <= status < 400 or status in (400, 401, 404, 405, 429)):
+        return "reachable"
+    return "inconclusive"
+
+
+def probe_check(url: str, kind: str, timeout: float) -> dict:
+    """GET a deep-check endpoint (sign-in page, API, registry, download…)."""
+    t0 = time.monotonic()
+    out: dict = {"url": url, "kind": kind}
+    try:
+        r = get(url, timeout)
+    except Exception as e:  # noqa: BLE001
+        out.update(ok=False, error=classify_error(e))
+        out["verdict"] = check_verdict(out)
+        out["ms"] = int((time.monotonic() - t0) * 1000)
+        return out
+    loc = (r.get("location") or "")
+    out.update(
+        ok=True,
+        status=r["status"],
+        final_host=urllib.parse.urlsplit(r["url"]).hostname,
+        server=r["server"],
+        filter_page=any(f in loc for f in FILTER_HOSTS),
+    )
+    out.update(page_info(r["body"]))
+    out["verdict"] = check_verdict(out)
+    out["ms"] = int((time.monotonic() - t0) * 1000)
+    return out
+
+
+def suggest(checks: list[dict]) -> dict:
+    """Service-level suggestion from the deep checks."""
+    if not checks:
+        return {}
+    verdicts = [c.get("verdict", "inconclusive") for c in checks]
+    core_blocked = [c["kind"] for c in checks
+                    if c.get("kind") in CORE_KINDS and c.get("verdict") == "blocked"]
+    any_blocked = [c["kind"] for c in checks if c.get("verdict") == "blocked"]
+    reachable = sum(v == "reachable" for v in verdicts)
+    if core_blocked:
+        status = "blocked"
+    elif reachable == len(checks):
+        status = "works"
+    elif any_blocked or reachable:
+        status = "partial"
+    else:
+        status = None
+    return {
+        "status": status,
+        "reachable": reachable,
+        "total": len(checks),
+        "core_blocked": core_blocked,
+        "blocked": any_blocked,
+    }
+
+
 def https_get(host: str, timeout: float) -> dict:
     t0 = time.monotonic()
     try:
@@ -416,13 +493,19 @@ def verdict(r: dict) -> str:
     return "unreachable"
 
 
-def probe(host: str, timeout: float) -> dict:
+def probe(host: str, timeout: float, checks: list[dict] | None = None) -> dict:
     r = {"domain": host, "dns": {"system": system_dns(host, timeout), "public": {}}}
     for s in PUBLIC_DNS:
         r["dns"]["public"][s] = raw_dns_a(host, s, min(timeout, 5))
     r["https"] = https_get(host, timeout)
     r["http"] = http_plain(host, min(timeout, 8))
     r["verdict"] = verdict(r)
+    if checks:
+        r["checks"] = [probe_check(c["url"], c.get("kind", "app"), timeout) for c in checks]
+        r["suggestion"] = suggest(r["checks"])
+    else:
+        r["checks"] = []
+        r["suggestion"] = {}
     return r
 
 
@@ -450,7 +533,8 @@ def load_domains(args) -> list[dict]:
     for s in data["services"]:
         if not args.all and s.get("confidence") == "verified":
             continue
-        out.append({"domain": s["domain"], "status": s.get("status"), "confidence": s.get("confidence")})
+        out.append({"domain": s["domain"], "status": s.get("status"),
+                    "confidence": s.get("confidence"), "checks": s.get("checks") or []})
     return out
 
 
@@ -492,7 +576,7 @@ def main() -> int:
     started = dt.datetime.now(dt.timezone.utc)
     results = []
     with cf.ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(probe, i["domain"], args.timeout): i["domain"] for i in items}
+        futs = {ex.submit(probe, i["domain"], args.timeout, i.get("checks")): i["domain"] for i in items}
         for n, f in enumerate(cf.as_completed(futs), 1):
             d = futs[f]
             try:

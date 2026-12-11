@@ -23,6 +23,18 @@
       "description": "Lowercase hostname without scheme, port, path or trailing dot. Punycode for IDNs."
     },
     "httpsUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "kind"],
+      "properties": {
+        "url": { "$ref": "#/$defs/httpsUrl" },
+        "kind": {
+          "enum": ["signin", "signup", "api", "download", "registry", "docs", "app"],
+          "description": "signin/signup/api/download/registry are core: blocking one makes the service blocked."
+        }
+      }
+    },
     "service": {
       "type": "object",
       "additionalProperties": false,
@@ -41,7 +53,7 @@
         },
         "name": { "type": "string", "minLength": 1, "maxLength": 60 },
         "category": {
-          "enum": ["ai", "cloud", "hosting", "code-hosting", "package-registry", "container-registry", "database", "payment", "docs", "learning", "devtools", "design", "communication", "monitoring", "mobile", "freelance", "other"]
+          "enum": ["ai", "cloud", "hosting", "code-hosting", "package-registry", "container-registry", "database", "payment", "docs", "learning", "devtools", "design", "communication", "monitoring", "mobile", "freelance", "gaming", "media", "shopping", "advertising", "security", "hardware", "productivity", "seo", "other"]
         },
         "status": {
           "enum": ["works", "partial", "blocked", "vpn", "unknown"],
@@ -56,6 +68,12 @@
           "oneOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }]
         },
         "notes": { "type": "string", "maxLength": 280 },
+        "checks": {
+          "type": "array",
+          "maxItems": 5,
+          "description": "Optional deep endpoints probed in addition to the homepage. The network probe tests them and derives a service-level suggestion.",
+          "items": { "$ref": "#/$defs/check" }
+        },
         "alternatives": {
           "type": "array",
           "maxItems": 8,

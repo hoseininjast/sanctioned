@@ -9,6 +9,13 @@ permissions:
   contents: read
 
 jobs:
+  scripts-tests:
+    name: Python script tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m unittest discover -s scripts/tests -v
+
   validate-data:
     name: Validate data/services.json
     runs-on: ubuntu-latest
