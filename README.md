@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/Firefox-128%2B-FF7139?logo=firefoxbrowser&logoColor=white" alt="Firefox 128+">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
   <br>
-  <a href="docs/SERVICES.md"><img src="https://img.shields.io/badge/services-1024-0ea5e9" alt="1024 services"></a>
+  <a href="docs/SERVICES.md"><img src="https://img.shields.io/badge/services-1023-0ea5e9" alt="1023 services"></a>
   <a href="#data-honesty"><img src="https://img.shields.io/badge/verified-44-16a34a" alt="44 verified"></a>
   <img src="https://img.shields.io/badge/analytics-none-success" alt="No analytics">
   <img src="https://img.shields.io/badge/remote%20calls-none-success" alt="No remote calls">
@@ -82,7 +82,7 @@ Developers in Iran lose hours to sites that fail quietly: a `403` at `docker pul
 
 Every entry in [`data/services.json`](data/services.json) has a `confidence` field:
 
-- **`verified`**: the `source` is a *primary* source that names Iran: the provider's own terms, help article, compliance page or official supported-countries list. Today **44 of 1,024** entries qualify, for example OpenAI, Anthropic, Gemini, GitHub, GitLab, Azure, Heroku, Stripe, Wise, Shopify, Zoom, Discord, JetBrains, Unity, DeepL, ElevenLabs, CircleCI, Fastly and Google Ads/AdSense/AdMob/Maps.
+- **`verified`**: the `source` is a *primary* source that names Iran: the provider's own terms, help article, compliance page or official supported-countries list. Today **44 of 1,023** entries qualify, for example OpenAI, Anthropic, Gemini, GitHub, GitLab, Azure, Heroku, Stripe, Wise, Shopify, Zoom, Discord, JetBrains, Unity, DeepL, ElevenLabs, CircleCI, Fastly and Google Ads/AdSense/AdMob/Maps.
 - **`community-reported`**: everything else. The `source` points to the community list the report came from, or to a generic terms page that does *not* name Iran, or is `null`. The popup labels these clearly.
 
 `lastChecked` is the date a maintainer last **reviewed** the entry, not the date someone tested it from Iran.
@@ -101,7 +101,7 @@ The seed data (December 2026) was compiled from:
 
 [Shecan](https://shecan.ir/)'s public domain checker was used (December 2026) to cross-check 32 entries; its rate limit stopped a full comparison. Entries it lists say so in their notes. 403.online did not load during research.
 
-Most of the list (about 830 entries) is imported from the community lists above and is **not** first-hand. Entries that only one list names say so. The fastest way to improve them is the network probe below. A first run from Iran (Mokhaberat, 10 December 2026) has been applied: 529 listed sites whose homepage loads moved to **Partially restricted**, 22 filtered ones to **Needs VPN**, and 6 dead domains were removed. Each tested entry says what was seen in its notes.
+Most of the list (about 830 entries) is imported from the community lists above and is **not** first-hand. Entries that only one list names say so. The fastest way to improve them is the network probe below. Two runs from Iran (Mokhaberat, 10 and 11 December 2026) have been applied. The second one also tested documented sign-in, API, registry and download endpoints (`checks`), and the result was reviewed by hand. Today the data has 447 blocked, 379 partially restricted, 164 working and 33 filtered entries; every tested entry says in its notes what was seen.
 
 Alternatives are *suggestions*. Unless a note says otherwise, their own status has not been checked.
 
@@ -127,6 +127,23 @@ python3 scripts/probe.py --isp "MCI mobile"
 ```
 
 For each domain it records system DNS and raw DNS answers from 1.1.1.1 and 8.8.8.8, an HTTPS request (status, page title, known geo-block phrases) and a plain HTTP request (to spot the national filter page), and reports a verdict: `ok`, `geo_blocked`, `http_403`, `filtered`, `dns_blocked`, `https_interference`, `unreachable` or `dns_fail`. Use `--all` to test verified entries too, or `--domains file.txt` for your own list.
+
+Many entries also have a `checks` array: up to five documented endpoints such as the sign-in page, sign-up, API, download, registry or docs. The probe tests each one and classifies it as reachable, blocked or inconclusive (`401`/`404`/`405` still mean the endpoint answered; `403`/`451`, a geo-block page or a reset means blocked; bot checks and timeouts are inconclusive). From those results it suggests a service status: all reachable → **works**, a blocked core check (sign-in, API, registry, download) → **blocked**, a mix → **partial**.
+
+The JSON it writes contains only the results and an optional `isp_label`, plus a `path_check` proving the requests went out on your real connection. **Attach the file to a [wrong-status issue](https://github.com/hoseininjast/sanctioned/issues/new?template=wrong-status.yml) or a new issue**; do not paste it into the body (it is large). Maintainers apply it with [`scripts/apply-probe.py`](scripts/apply-probe.py):
+
+```bash
+python3 scripts/apply-probe.py --dry-run probe-results-*.json   # review the diff
+python3 scripts/apply-probe.py probe-results-*.json             # write data/services.json
+```
+
+The script refuses a file whose `path_check.direct` is not `true`. It never touches `verified` entries, removes a domain only when both public resolvers say NXDOMAIN, replaces the previous `Iran test (…)` part of a note instead of appending to it, merges results from several ISPs, and keeps notes under 280 characters. Running it twice is safe. Python tests for the probe and the apply rules run in CI:
+
+```bash
+python3 -m unittest discover -s scripts/tests
+```
+
+A separate monthly workflow ([`.github/workflows/data-health.yml`](.github/workflows/data-health.yml)) resolves every listed domain and fetches every `source` URL. It opens or updates a single issue when a domain stops resolving or a source returns `404`/`410`, and never edits the data itself. It does not test service availability from GitHub's runners, because their IPs would give meaningless results.
 
 ## Privacy
 

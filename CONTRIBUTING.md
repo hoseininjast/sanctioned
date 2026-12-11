@@ -11,12 +11,21 @@ Thanks for helping! The most valuable contributions are **data corrections backe
 
 ## Report or fix a status
 
-**In Iran?** Run [`scripts/probe.py`](scripts/probe.py) with anti-sanction DNS off (a VPN client can stay on) and attach the JSON it writes to an issue. It tests every non-verified entry at once. See the README for details.
+**In Iran?** Run [`scripts/probe.py`](scripts/probe.py) with anti-sanction DNS off (a VPN client can stay on) and attach the JSON it writes to a [wrong-status issue](https://github.com/hoseininjast/sanctioned/issues/new?template=wrong-status.yml) or a new issue. It tests every non-verified entry at once, including each service's documented `checks` (sign-in, API, registry, download…) where present. Attach the file; don't paste it into the issue body. See the README for details.
 
 **No time for a PR?** Click **Report wrong status** in the extension popup. It opens a prefilled [issue form](https://github.com/hoseininjast/sanctioned/issues/new?template=wrong-status.yml). For a site that isn't listed, use [Add a service](https://github.com/hoseininjast/sanctioned/issues/new?template=new-service.yml).
 
 > [!CAUTION]
 > Don't post personal information: no account names, IP addresses, or screenshots that show who you are. “Tested from Tehran on MCI mobile data, 2026-12-01, got a 403 page saying …” is plenty.
+
+### Applying probe results (maintainers)
+
+1. Download the attached JSON and confirm it contains `"path_check": { "direct": true, … }`. If `direct` is false, the test went through a VPN; stop and ask for a new run.
+2. Review the diff first: `python3 scripts/apply-probe.py --dry-run probe-results-*.json`.
+3. Apply with `python3 scripts/apply-probe.py probe-results-*.json`, then run `npm run check`.
+4. Check the biggest status changes by hand. Pay particular attention to a `403` from an API endpoint: some APIs return `403` for a missing token on any network. If a check like that is in the data, replace it with a public endpoint or drop it.
+
+The script never touches `verified` entries, never invents a status, and is idempotent. Commit the data change separately from code or docs.
 
 ## How to add or correct a service
 
@@ -27,6 +36,7 @@ Thanks for helping! The most valuable contributions are **data corrections backe
    ```bash
    npm run validate:data   # schema + extra rules
    npm test
+   python3 -m unittest discover -s scripts/tests
    npm run docs:services   # regenerates docs/SERVICES.md
    ```
 
@@ -58,12 +68,13 @@ Thanks for helping! The most valuable contributions are **data corrections backe
 | `domain` | ✓ | Primary domain, lowercase, no scheme, path or port. Subdomains are fine (`cloud.google.com`). It must not be a public suffix. |
 | `aliases` | | Other domains of the same service. Prefix with `*.` to match every host under a public suffix the provider owns (see [below](#domain-matching-rules)). |
 | `name` | ✓ | Display name, at most 60 characters. |
-| `category` | ✓ | One of `ai`, `cloud`, `hosting`, `code-hosting`, `package-registry`, `container-registry`, `database`, `payment`, `docs`, `learning`, `devtools`, `design`, `communication`, `monitoring`, `mobile`, `freelance`, `other`. |
+| `category` | ✓ | One of `ai`, `cloud`, `hosting`, `code-hosting`, `package-registry`, `container-registry`, `database`, `payment`, `docs`, `learning`, `devtools`, `design`, `communication`, `monitoring`, `mobile`, `freelance`, `gaming`, `media`, `shopping`, `advertising`, `security`, `hardware`, `productivity`, `seo`, `other`. |
 | `status` | ✓ | `works`, `partial`, `blocked`, `vpn` or `unknown`. |
 | `confidence` | ✓ | `verified` or `community-reported`. |
 | `lastChecked` | ✓ | `YYYY-MM-DD`: the date **you reviewed** the entry. It can't be in the future. |
 | `source` | ✓ | An `https://` URL backing the status, or `null`. |
 | `notes` | | Short English explanation, at most 280 characters. Say what is restricted and how you know. |
+| `checks` | | Up to 5 `{ "url": "https://…", "kind": "signin" }` endpoints the probe tests in addition to the homepage. `kind` is one of `signin`, `signup`, `api`, `download`, `registry`, `docs`, `app`. Every URL must be a real, documented endpoint of that same service (no guessed paths, no duplicates). |
 | `alternatives` | ✓ | Up to 8 `{ name, url, note? }` objects (it may be empty). URLs must be `https://` and must not point back to the service itself. |
 
 The JSON Schema is [`schema/services.schema.json`](schema/services.schema.json). Many editors pick it up automatically through the `$schema` key.
