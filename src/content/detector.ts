@@ -27,6 +27,8 @@ export const PATTERNS: Pattern[] = [
   { id: 'ofac', re: /\bOFAC\b/ },
   { id: 'access-restricted-location', re: /\baccess (?:from|in) your (?:country|region|location) (?:is|has been) (?:denied|restricted|blocked|not allowed)\b/i },
   { id: 'google-403', re: /that[’']s an error[\s\S]{0,200}(?:does not have permission|do not have access)/i },
+  { id: 'cloudflare-country-block', re: /has banned the country or region your IP address is in|owner of this website \([^)]*\) has banned your access based on your browser[’']s signature/i },
+  { id: 'akamai-access-denied', re: /Access Denied[\s\S]{0,300}You don[’']t have permission to access/i },
   { id: 'fa-not-available', re: /در\s*(?:کشور|منطقه)\s*شما\s*(?:در\s*دسترس\s*نیست|پشتیبانی\s*نمی[‌\s]?شود|ارائه\s*نمی[‌\s]?شود)/ },
   { id: 'fa-sanctions', re: /به\s*دلیل\s*تحریم/ },
 ];

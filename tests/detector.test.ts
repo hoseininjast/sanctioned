@@ -13,6 +13,9 @@ describe('detectBlockPage', () => {
     ['403. That’s an error.', '403. That’s an error. Your client does not have permission to get URL / from this server.'],
     ['', 'این سرویس در کشور شما در دسترس نیست.'],
     ['', 'به دلیل تحریم‌ها امکان ارائه خدمات وجود ندارد.'],
+    ['', 'The owner of this website (example.com) has banned the country or region your IP address is in'],
+    ['', 'The owner of this website (example.com) has banned your access based on your browser’s signature.'],
+    ['Access Denied', 'Access Denied You don’t have permission to access "http://example.com/" on this server.'],
   ])('flags block page %#', (title, body) => {
     expect(detectBlockPage(title, body).matched).toBe(true);
   });
@@ -35,5 +38,15 @@ describe('detectBlockPage', () => {
 
   it('reports which pattern matched', () => {
     expect(detectBlockPage('', 'Blocked under OFAC rules').pattern).toBe('ofac');
+    expect(detectBlockPage('', 'The owner of this website (acme.test) has banned the country or region your IP address is in').pattern)
+      .toBe('cloudflare-country-block');
+    expect(detectBlockPage('Access Denied', 'Access Denied You don’t have permission to access "http://acme.test/" on this server.').pattern)
+      .toBe('akamai-access-denied');
+  });
+
+  it('does not flag ordinary denial or country wording', () => {
+    expect(detectBlockPage('Access Denied', 'You do not have permission to view this file. Ask the owner for access.').matched).toBe(false);
+    expect(detectBlockPage('Pricing', 'We have customers in every country and region. Access your account.').matched).toBe(false);
+    expect(detectBlockPage('', 'The country or region your IP address is in can change when you travel.').matched).toBe(false);
   });
 });
